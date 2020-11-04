@@ -1,0 +1,372 @@
+
+This tutorial shows how to make **custom FTC Blocks** using OnBotJava or Android Studio.  These **"myBlocks"** can be used in regular Blocks programs.
+
+A myBlock can add advanced capability previously available only to teams using all-Java code.  Or, a single myBlock can serve as a 'super-Function', containing robot instructions that previously needed many regular Blocks.  Now your team's Blocks code can be more powerful, and simpler!
+
+Also, myBlocks programming allows some team members to begin learning and using Java, contributing valuable new features.  The other team members can continue learning and working in Blocks, producing the team's official code.  Nobody is held back, or left behind.
+
+Hats off to Google engineer [Liz Looney](https://github.com/lizlooney) for this major development!
+
+***Notes on Java***
+
+This tutorial uses OnBotJava to build myBlocks.  Any student already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same general steps.
+
+This tutorial does not teach [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) or [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial), beyond the bare minimum needed for basic myBlocks.
+
+***Simple Example***
+
+Start with a simple myBlock that creates a greeting "Hello World" (of course!).
+
+Open a Chrome browser connected via Wi-Fi to an RC phone or Control Hub.  Go to the address http://192.168.49.1:8080 (RC) or http://192.168.43.1:8080 (CH), and click the OnBotJava tab.
+
+Click the large **+** icon to open a new file, called **SampleMyBlocks.java**.  Use the default 'teamcode' folder location.  Don't choose a Sample OpMode, and use the default setting 'Not an OpMode'.  Click OK.
+
+In the work area you see a simple/empty Java program.
+
+Line 1 shows the default storage folder 'teamcode', and Line 4 shows the class name, same as the filename.  It's 'public' so other classes can access it.  Notice the left curly brace at Line 4 and right curly brace at Line 7.  Place all your code between these curly braces.
+
+Programming note: A class is a collection of objects that share methods (actions) and variables (properties).  For example a class called 'dogs' contains objects such as 'Rover' and 'Spot'.  They have methods 'run' or 'sleep', and they have variables 'friendliness' or 'appetite'.
+Programming note: A class describes methods (actions) and variables (properties) that can be used by objects (instances or examples of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and variables 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.
+
+After the class name, type **extends BlocksOpModeCompanion**.  This declares your new class as a **subclass** or **child** of a higher or **parent** class, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains the necessary tools, to be **inherited** by your new subclass.
+
+When you enter that line, the OBJ software automatically creates an **import** statement, making the parent class available.  Convenient!
+Programming note: the classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, gamepad1 and gamepad 2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.
+
+Inside the curly braces, type new lines as follows:
+
+@ExportToBlocks (
+comment = "Here is a greeting for you.",
+tooltip = "Greet a person or group.",
+parameterLabels = {"Recipient"}
+)
+
+These are optional labels to appear on your new myBlock; you'll see below.  If you don't want to use any of these features, you still need the **annotation** line **@ExportToBlocks**.
+
+Now you're ready to create the method, namely your first myBlock.  Type the following lines:
+
+public static String myGreeting (String greetingRecipient)  {
+	return ("Hello " + Recipient + "!");
+}
+
+The method's name is myGreeting.  It's **public**, so it can be used or **called** from other classes.  Its type is **static**, required for all myBlock methods.
+
+This method takes one **input**, described inside the parentheses, and gives or **returns** one **output** of type String.  The input name is greetingRecipient, also of type String.
+
+Programming note: the method's name and list of parameters (inside the parentheses) is together called the **method signature**.
+The method contains only one line of instruction.  Three text items are joined to form a single text string.  The middle text item is the input parameter Recipient, to be entered by the Blocks user.  The longer combined string is returned to the program that called this method.  Namely, the combined string is provided to the Block that uses your new myBlock.
+
+That's it for the Java!  Click the wrench icon to **Build Everything** including your new class.  If there are error messages, read carefully and fix any mistakes.  When you see "Build Successful!", your new myBlock is ready to use.
+
+***Run the myBlock***
+
+Click the Blocks tab, open a new OpMode called Test_myBlocks_v01.  Don't choose a Sample OpMode.
+
+You will now see a new menu choice at the bottom, called **Java Classes**.  Open that, to see the class you created, called SampleMyBlocks.  Click that, to see your new myBlock.  Drag it out to the work area.
+
+This myBlock has one grey input field or **socket**, containing the letter A to indicate a String or text input.  Type the recipient, **World**.
+
+This myBlock has one output, in String or text format.  From the Telemetry menu under Utilities, pull out the addData Block that displays text.  Place it in the loop section of your OpMode, before Telemetry.update.
+
+In the "key" field, type **A greeting for you**.  In the "text" field, connect your new myBlock with recipient **World**.
+
+Save and run the OpMode, look at the Driver Station (DS) screen to see the full greeting. Congratulations!  You are now an OnBotJava programmer and a myBlocks creator.
+
+For extra fun, try the Telemetry.speak Block, followed by a 1500 millisecond **.sleep** command.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).
+
+<br>
+
+*** Annotation Details ***
+
+The required **annotation** @ExportToBlocks has optional fields, which may be listed in any order.  These fields allow a myBlock to have a custom comment, tooltip, and parameter labels.
+
+<p align="center">[[/images/0012-BlockWithBenefits_v01.png|myBlock with new features]]<p>
+
+Note: the two tooltips don't both appear at the same time; each appears with a mouseover (hovering the mouse cursor over an image or icon). The myBlock tooltip (at left) is custom, the socket tooltip (at right) is auto-generated based on parameter type.
+
+- The **comment** text appears in a balloon when the Blocks user clicks the blue question-mark icon.  Tell the user how to use your myBlock.  Must be entered on a **single line**, no line breaks.
+
+The blue icon will appear only if a custom comment is specified.  The Blocks user can add and remove the blue icon, and can edit its text in the (re-sizeable) balloon.
+
+- The **tooltip** text appears when the Blocks user hovers the mouse cursor over the myBlock.  Every Block has a short tooltip to suggest its purpose.  Must be entered on a **single line**, no line breaks.
+
+If a custom tooltip is not specified, the default tooltip will name the method, its enclosing class, and return type.
+
+- The **parameterLabels** text appears on the myBlock, each next to its grey input **socket**.  Multiple labels are separated by a comma.  Line breaks may be used between labels.
+
+For a single parameter, this also works: parameterLabels = "sampleParameter".
+
+In the Hello World example, you may have noticed that the parameter label **Recipient** was not the same as the Java input parameter name **greetingRecipient**.  They don't need to be the same.  One is for the Blocks user, the other is for the Java programmer.  Just list them in the correct/same order, so their meanings correspond.
+
+In fact you don't need to label every input; a default label will instead show the declared type (e.g. String, boolean, int, double, etc.).  In any case each grey socket will contain a sample of the required type (e.g. A, false, 0), with an appropriate tooltip.
+If the number of parameter labels does not match the actual number of Java parameters, **all** custom label will be ignored.  Instead the default labels will be displayed.
+
+A myBlock may have up to 21 parameters... not recommended!  Keep things simple.
+
+Again, the annotation @ExportToBlocks **must** appear immediately before each myBlock method, even if not using the optional fields.
+<br>
+
+*** myBlock Updates ***
+
+If you edit and re-build a myBlock's Java code, you may or may not have to replace that myBlock in the Blocks OpMode.  It depends on whether you change the myBlock's visible or external features: annotation fields, input parameters or returned outputs.
+
+If your Java change does affect external features, its updated myBlock is available only from the Java Classes menu in Blocks.  Any such myBlock **already placed in an OpMode** is obsolete and will generate a Blocks warning; replace it with the new myBlock.  In some cases you may need to re-open the OpMode from the top-level Blocks listing.
+
+If your edit affects only the myBlock's internal processing, it **will update** automatically after "Build Everything".  In that case, it doesn't need to be replaced with a fresh version from the Java Classes menu.  In fact, you don't even need to click Save OpMode in the Blocks screen.  You can simply re-run the OpMode on the Driver Station, without re-selecting it from the list of OpModes.  Just click INIT and Start; the edited myBlock will run.  Really!  This allows very fast testing of minor/internal changes to the myBlock.
+
+In any case, consider adding versions to your myBlock names, such as myGreeting_v01.    Copy and paste before editing, to keep all related myBlock methods in the same Java class.  All uniquely named versions will be available in the Java Classes menu, under that single classname (e.g. SampleMyBlocks, Team8604MyBlocks, DrivingMyBlocks, etc.).
+
+In that single class, each myBlock method follows its own annotation @ExportToBlocks.  That class may contain other methods that are not myBlocks; omit the annotation before any non-myBlock methods.  Such methods might be used to initialize variables, or might be (shared) submethods called by one or more myBlocks.
+
+<br>
+
+<br>
+
+*** Summary of basic requirements ***
+
+- class extends BlocksOpModeCompanion
+- each myBlock method needs annotation @ExportToBlocks
+- method type is public static (must not be abstract)
+- replace myBlocks after external edits
+
+*** Annotation example: parameter types ***
+
+This sample myBlock has non-functional parameters added to illustrate **type** variations.  (Disregard its function, now offered by a regular Block.)
+<p align="center">[[/images/0160-batteryVoltage_v4.png|battery voltage v4-circle-small]]<p>
+
+Notice that the Java **parameters** <i>uno</i>, <i>parola</i> and <i>verita</i> have **myBlock labels** One, Word and Truth.  They are allowed to be different.
+
+The **comment** field explains this myBlock to the user, who can edit or delete the comment.  Its Java text appears 'rolled over' only for display here; it must be entered as a single line of text.
+
+A myBlock **tooltip** should be brief.
+
+Each socket shows a default value of its parameter type, with a corresponding tooltip.  As shown in the method signature, parameter <i>uno</i> is Java type **double** (a number), <i>parola</i> is type **String** (text), and <i>verita</i> is type **boolean** (true or false).
+
+Again, the four tooltips don't all appear at the same time; each appears with a mouseover.
+
+Programming tip: In this example, the variable batteryVoltage is declared and initialized **outside** the method, and thus could be used by other methods in this class.
+
+*** Suggestions for efficiency ***
+
+To reduce the 'overhead' processing cost of myBlocks, consider these guidelines.
+
+1.  Limit the number of parameters. If your myBlock needs certain information that won't change during the OpMode, use an initialize method that's called once at the start of the OpMode. The initialize method stores that information, to avoid repeatedly passing the same parameter each time the myBlock is called.
+
+2. Limit the number of method calls. Calling a single myBlock that does 5 tasks uses less overhead than calling 5 myBlocks that each do one task.
+
+*** More tips ***
+
+1.  The **Java class** name can be short and generic such as MyBlocks or Utilities.  It would contain many or all myBlocks to be available in an Op Mode, not just one myBlock per the example above.  That class must be public and static, must not be abstract, and must be created/stored in the org.firstinspires.ftc.teamcode package.
+
+2. After editing a myBlock in Java (and running "Build"), the using Op Mode should be **re-opened** from the browser's Blocks menu.  Replace the old myBlock with the edited version.  Minor internal edits don't all require this, but it's a good habit.
+
+3. If your myBlock method uses a parameter declared as type boolean or java.lang.Boolean, the myBlock's input socket will accept any Block that returns (supplies) a Boolean value.
+
+4. For method parameters declared as float, java.lang.Float, double, or java.lang.Double, the myBlock will accept any input Block that returns a number.
+
+5. For method parameters declared as byte, java.lang.Byte, short, java.lang.Short, int, java.lang.Integer, long, or java.lang.Long, the myBlock will accept any input Block that returns a number and will round that value to the nearest whole number.
+
+6. If your myBlock method uses a parameter with only one text character, you may use (instead of type String) type char or java.lang.Character.  In that case, the myBlock's input socket will accept any Block that returns text and will only use the first character in the text string.
+
+====================
+
+*** Example: control hardware devices ***
+
+Here's a very simple example of controlling a servo.  The servo must already exist in the FTC app's **active configuration**.
+
+The servo's name could be hard-coded into the Java method, requiring that you specify or already know that device's exact name -- which can't ever change.  Instead, this example allows the user to enter the servo's configuration name as a parameter of the myBlock.  
+
+[ IMAGE ]
+
+The user must enter the device name to match the configuration file.  Those names are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing that device's name.  For example, a green "set .Position" Block will offer all configured servo names.
+
+A fully commented version of this Java program is provided here xxx. 
+
+# Simple Examples
+
+<p align="center">[[/images/0010-Hello-World.png|Hello World]]<p>
+
+***
+
+<p align="center">[[/images/0020-inchesToCounts.png|Inches to Counts]]<p>
+
+<p align="center">[[/images/0022-inchesToCounts-setPosition.png|Inches to Counts - setPosition]]<p>
+
+***
+
+<p align="center">[[/images/0030-sayLocation.png|say Location]]<p>
+
+***
+
+<p align="center">[[/images/0040-wiggleServo-loop.png|wiggle Servo - loop]]<p>
+
+***
+
+<p align="center">[[/images/0045-displayRuntime-loop.png|display Runtime - loop]]<p>
+
+***
+
+<p align="center">[[/images/0050-gamepadTest-loop.png|Gamepad test - loop]]<p>
+
+***
+
+<p align="center">[[/images/0060-largeBlock.png|large Block]]<p>
+
+***
+
+<p align="center">[[/images/0070-smallBlock.png|small Block]]<p>
+
+***
+
+<p align="center">[[/images/0080-stopwatchB-loop.png|stopwatch B - loop]]<p>
+
+***
+
+# Example #3: saySomething
+
+In this (silly) example, the DS phone gives an audio response when the robot operator presses the gamepad's A or B button.
+<p align="center">[[/images/0200-saySomething_v07.png|saySomething v07]]<p>
+
+Its Java code is [posted here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v07_testing.java).
+
+Programming tip: unlike primitive types, Strings must be compared with **Object.equals()** rather than **==**.  That's because a **text** parameter is actually an object or instance of the String class, which has its own methods equivalent to basic Java operators like "==", ">", "<", etc.
+
+Using **sleep()** is generally discouraged but popular with new programmers coming to Java from Blocks.  The posted code reflects a poor effort to call sleep() in a myBlock; the mistake was using the class name LinearOpMode instead of the automatically passed object name linearOpMode.  Got it working but not simply.  Anyway it's usually better to use [timers](https://github.com/WestsideRobotics/FTC-Timers/wiki).  In this example myBlock, sleep() was used to make the audio prompt uninterruptible (for 1 of the 4 options).  A later test version v09 gets it right, with simple calls to linearOpMode.sleep().
+
+Reminder, one or more standalone (void) myBlocks can **call a non-myBlock method** in the same class.  Consider this if you have multiple myBlocks that perform a shared internal process.  This is a good programming practice in general, not specifically related to myBlocks.
+
+Here's an [example](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v08_testing_standalone.java).
+
+ALSO TRUE FOR A MYBLOCK THAT RETURNS A VALUE?
+
+***
+
+# Example #4a: wiggleServo
+
+This myBlock tests **linearOpMode** and **hardwareMap**, namely how to access configured motors, servos, sensors, etc.  Previous example myBlocks had tested telemetry and gamepads.  
+
+<p align="center">[[/images/0210-wiggleServo_v09.png|wiggleServo v09]]<p>
+
+In this simple example ([v09 code is here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v09_hardwareMap_OBJ.java)), using hardwareMap requires the Java student developer to already know the **name** of the device in the configuration file.
+
+This v09 example also correctly uses **linearOpMode.sleep()**.
+
+***
+
+# Example #4b: Wiggle a **specified** Servo
+
+For this myBlock, the Blocks end-user **specifies which Servo** to operate. Unlike the previous Example #4a, this myBlock Java method does **not** have the device name hard-coded.
+
+<p align="center">[[/images/0220-wiggleServo_v10.png|wiggleServo v10]]<p>
+
+*** Example: Read/Write File Access ***
+
+The current version of regular Blocks does not provide **read/write access to an external file**, other than writing entries to the Log file.  File access has been a useful capability available only to Java programmers.  Now it can be done with myBlocks.
+
+This myBlock **writes** a numeric value to a specified filename.
+<p align="center">[[/images/0300-writeToFile_v02.png|writeToFile v02]]<p>
+
+This companion myBlock can later **read** that value from the same file.
+<p align="center">[[/images/0310-readFromFile_v02.png|readFromFile v02]]<p>
+
+These simple examples ([Java code here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_fileAccess_v02_OBJ.java)) support only a single value per filename.  Better versions would allow multiple values and data types.
+
+The file and its data exist apart from the FTC apps and OpModes.  Write and read actions can happen in **different OpModes**, allowing various scenarios:
+
+- Autonomous passes information to TeleOp.
+
+- A special **set-up OpMode** allows gamepad input to choose an autonomous strategy and adjust key parameters.  The robot could then be idle for a long time, even turned off.  When the match begins, the Autonomous OpMode would read those settings and implement the chosen/adjusted actions.
+
+ - A **dedicated log file** reports key sensor data in a custom format, with optional time-stamps.  For program development and debugging, this could be more efficient than working with the large standard logs or Match Logs.
+
+*** Summary ***
+
+In general, myBlocks now provide access to the full range of Java commands in the FTC Software Development Kit (SDK).  The FTC Javadoc reference documentation is available here:
+https://first-tech-challenge.github.io/FtcRobotController/
+
+*** Program-wide Benefits ***
+
+1. The myBlocks shown here were created with OnBotJava, which runs on the RC phone or Control Hub.  Many FTC teams do not have easy access to Android Studio, for reasons including school computers that prevent software installation.
+
+2. By developing and sharing myBlocks, experienced FTC teams could help new teams in a more direct way, beyond simply posting a link to their Java library.  The FTC community might ultimately benefit from a curated repository for tested, well documented myBlocks.  Perhaps the "Blocks Store"?
+
+
+<p><i>Testing corrections and comments to westsiderobotics@verizon.net</i><p>
+
+===================
+
+*** Ideas for other useful myBlocks ***
+
+1. Set one or more program variables from the gamepad.  This can be done with regular Blocks, but a good user interface would require multiple long and complex Functions.
+
+2. Driving actions with multiple sensor controls.  For example, gyro-based steering towards a distance goal (ultrasonic or vision target).  Or Run_To_Position while following a line.  A myBlock can provide Blocks users with controls previously considered too complex.
+
+3. Providing access to third-party libraries such as FTCLib, Road Runner, EasyOpenCV, OpenFTC and many others.
+
+4. Control the LED flashlight on the RC phone.
+
+5. Could telemetry.speak have a myBlock equivalent of AndroidTextToSpeech.isSpeaking()?
+
+6. One of the above examples controls a servo specified by the user.  This could lead to a family of separate myBlocks to interact with 1 device, 2 devices, etc.  Or a generic single myBlock could interact with, say, up to 4 DC motors.  The Java method would process only those DC motors with a filled-in parameter name.
+
+Suggestion: start by programming myBlocks that do what an existing Block can do.
+
+Note: This myBlock does **not** accomplish anything that couldn't be done with regular Blocks.  It's an open question whether myBlocks will also be used as a 'tidy' replacement for Functions.
+
+=================
+
+*** Advanced: classes the hard way ***
+
+As shown above, the myBlocks Java class can extend the class **BlocksOpModeCompanion**.  This is very convenient if the Java methods will use these objects: opMode, linearOpMode, hardwareMap, telemetry, gamepad1 or gamepad2.  (They probably will!)
+
+If you have a reason to **not use** BlocksOpModeCompanion, any of its 6 included classes can be manually declared, as described here.
+
+There are at least <u>3 ways</u> to access these special types.
+
+1. State each parameter **in the method signature**.  In the worst case, this makes 4 sockets on the myBlock, or 6 sockets if gamepad1 and gamepad2 are added.  That's a physically large block, with pre-filled sockets that seem (to the user) to have no purpose.  See largeBlock example below.
+
+2. Declare the parameters (not OpMode and LinearOpMode) **outside** the method, assign them inside the method.  This reduces the myBlock to 1 socket.
+<p align="center">[[/images/0003-smallerBlock-header.png|smaller Block]]
+
+3. Bring everything **inside** the method.  Still just 1 socket.  See smallBlock example below.
+<p align="center">[[/images/0004-smallBlock-header.png|small Block]]<p>
+
+================
+
+*** Advanced Example: Skystone Field Navigation with Vuforia ***
+
+Besides the popular task of locating the Skystone, a broader use of Vuforia is to navigate all over the game field using the 8 perimeter images and 4 Skybridge images.  The FTC sample Op Modes for webcam contain a small bug: **headings originate along the -Y axis instead of +X**.  This deviates from the standard [FTC axis system](https://github.com/FIRST-Tech-Challenge/SkyStone/wiki/Vuforia-for-Blocks#testing-the-op-mode) and the regular (RC camera) Vuforia sample Op Modes. The difference exists for the Java <u>and</u> Blocks versions of the sample Op Modes.
+
+In November 2019 this was reported in an [FTC Forum post](https://ftcforum.firstinspires.org/forum/first-tech-challenge-community-forum-this-is-an-open-forum/teams-helping-teams-programming/76847-question-on-vuforia-navigation), and submitted as an [FTC SDK issue](https://github.com/FIRST-Tech-Challenge/ftc_sdk/issues/1836).
+
+Part of a Java-only solution was later [posted to that Forum thread](https://ftcforum.firstinspires.org/forum/first-tech-challenge-community-forum-this-is-an-open-forum/teams-helping-teams-programming/76847-question-on-vuforia-navigation#post77229).  The posted section of code uses a significantly different transformation method that avoids using a certain (suspected faulty) matrix. That Java code **could not be converted into Blocks**; several key Vuforia-related elements simply didn't exist in Blocks.  I chose this as a "real" exercise to implement the new myBlocks.  Namely, to create a myBlock of the FTC sample Op Mode for webcam, edited with the posted solution to correct the heading error.
+
+I got it running first in Android Studio.  The combined Java code is [posted here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/myVuforiaNavWebcamAS_v02.java); simply add that file to the TeamCode folder, insert a Vuforia key, and build the APK.  The myBlock itself doesn't look very exciting:
+
+<p align="center">[[/images/0100-webcamNav-v02.png|webcam navigation]]<p>
+
+When placed in the INIT section of a blank Op Mode, this myBlock initializes Vuforia, enables the Camera Stream, and provides telemetry of the robot's location on the FTC game field (when a target image is visible).  The Z-angle headings correctly originate along the +X axis.
+
+Note: teams wouldn't bother to develop this particular Block, since there's an [easy workaround](https://ftcforum.firstinspires.org/forum/first-tech-challenge-community-forum-this-is-an-open-forum/teams-helping-teams-programming/76847-question-on-vuforia-navigation?p=81343#post81343).  But this exercise demonstrated the potential of FTC myBlocks, to do tasks previously not available with standard Blocks.
+
+1-26-2020 update: Simply copying the Android Studio code into OnBot Java, the Op Mode built cleanly and ran correctly.  No edits needed, except of course the class name to match the Op Mode.  So, providing any team with that Java code as a text file, along with the RC APK, would allow them to enter their Vuforia key, 'Build Everything', and immediately have a working myBlock with correct webcam navigation.
+
+=================
+
+from v5.5 README
+
+Adds support for calling custom Java classes from Blocks OpModes (fixes SkyStone issue #161).
+
+Classes must be in the org.firstinspires.ftc.teamcode package.
+Methods must be public static and have no more than 21 parameters.
+Parameters declared as OpMode, LinearOpMode, Telemetry, and HardwareMap are supported and the argument is provided automatically, regardless of the order of the parameters. On the block, the sockets for those parameters are automatically filled in.
+Parameters declared as char or java.lang.Character will accept any block that returns text and will only use the first character in the text.
+Parameters declared as boolean or java.lang.Boolean will accept any block that returns boolean.
+Parameters declared as byte, java.lang.Byte, short, java.lang.Short, int, java.lang.Integer, long, or java.lang.Long, will accept any block that returns a number and will round that value to the nearest whole number.
+Parameters declared as float, java.lang.Float, double, java.lang.Double will accept any block that returns a number.
+
+
+
+
+
+<p><i>Testing corrections and comments to westsiderobotics@verizon.net</i><p>
