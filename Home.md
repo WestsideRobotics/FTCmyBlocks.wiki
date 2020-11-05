@@ -1,7 +1,7 @@
 
 # Introduction
 
-This tutorial shows how to make **custom FTC Blocks** using OnBotJava or Android Studio.  These **"myBlocks"** can be used in regular Blocks programs.
+This tutorial shows how to make **custom FTC Blocks**, to be used in regular Blocks programs.  These **"myBlocks"** are programmed in Java, with OnBotJava or Android Studio.
 
 A myBlock can add advanced capability previously available only to teams using all-Java code.  Or, a single myBlock can serve as a 'super-Function', containing robot instructions that previously needed many regular Blocks.  Now your team's Blocks code can be more powerful, and simpler!
 
@@ -11,9 +11,9 @@ Hats off to Google engineer [Liz Looney](https://github.com/lizlooney) for this 
 
 # Notes on Java
 
-This tutorial uses OnBotJava to build myBlocks.  Any student already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same programming.
+This tutorial build myBlocks with OnBotJava, a programming tool running on the RC phone or Control Hub.  Any student already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same programming.
 
-This tutorial does <u>not</u> teach [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) or [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial), beyond the bare minimum needed for basic myBlocks.
+This tutorial does <u>not</u> teach [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) or [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial) (OBJ), beyond the bare minimum needed for basic myBlocks.
 
 # Simple Example
 
@@ -21,36 +21,39 @@ Start with a simple myBlock that creates a greeting "Hello World" (of course!).
 
 Open a Chrome browser connected via Wi-Fi to an RC phone or Control Hub.  Go to the address http://192.168.49.1:8080 (RC) or http://192.168.43.1:8080 (CH), and click the OnBotJava tab.
 
-Click the large <font size="large">**+**</font> icon to open a new file, called **SampleMyBlocks.java**.  Use the default 'teamcode' folder location.  Don't choose a Sample OpMode, and use the default setting 'Not an OpMode'.  Click OK.
+Click the large **plus-sign icon** to open a new file; call it **SampleMyBlocks.java**.  Use the default 'teamcode' folder location.  Don't choose a Sample OpMode, and use the default setting 'Not an OpMode'.  Click OK.
 
 In the work area you see a simple/empty Java program.
 
-Line 1 shows the default storage folder 'teamcode', and Line 4 shows the class name, same as the filename.  It's 'public' so other classes can access it.  Notice the left curly brace at Line 4 and right curly brace at Line 7.  Place all your code between these curly braces.
+Line 1 shows the default storage folder 'teamcode', and Line 4 shows the **class name**, same as the filename.  It's **_public_** so other classes can access it.  Notice the **left curly brace** at Line 4 and **right curly brace** at Line 7.  Place all your code between these curly braces.
 
-> Programming note: A class is a collection of objects that share methods (actions) and variables (properties).  For example a class called 'dogs' contains objects such as 'Rover' and 'Spot'.  They have methods 'run' or 'sleep', and they have variables 'friendliness' or 'appetite'.
+> Programming note: A **class** describes **methods** (actions) and **variables** (properties) that can be used by **objects** (examples or **instances** of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and variables 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.
 
-> Programming note: A class describes methods (actions) and variables (properties) that can be used by objects (instances or examples of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and variables 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.
+After the class name, type **extends BlocksOpModeCompanion**.  This declares your new class as a **subclass** or **child** of a higher or **parent** class, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
 
-After the class name, type **extends BlocksOpModeCompanion**.  This declares your new class as a **subclass** or **child** of a higher or **parent** class, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains the necessary tools, to be **inherited** by your new subclass.
+When you enter that line, the OBJ software automatically creates an **_import_** statement, making the parent class available.  Convenient!
 
-When you enter that line, the OBJ software automatically creates an **import** statement, making the parent class available.  Convenient!
-Programming note: the classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, gamepad1 and gamepad 2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.
+> Programming note: the classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, gamepad1 and gamepad2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.
 
 Inside the curly braces, type new lines as follows:
 
-`@ExportToBlocks (`
-<br>`comment = "Here is a greeting for you.",`
-<br>`tooltip = "Greet a person or group.",`
-<br>`parameterLabels = {"Recipient"}`
-<br>`)`
+```java
+@ExportToBlocks (
+       comment = "Here is a greeting for you.",
+       tooltip = "Greet a person or group.",
+       parameterLabels = {"Recipient"}
+)
+```
 
 These are optional labels to appear on your new myBlock; you'll see below.  If you don't want to use any of these features, you still need the **annotation** line **@ExportToBlocks**.
 
 Now you're ready to create the method, namely your first myBlock.  Type the following lines:
 
-`public static String myGreeting (String greetingRecipient)  {`
-<br>	`return ("Hello " + Recipient + "!");`
-<br>`}`
+```java
+public static String myGreeting (String greetingRecipient)  {
+       return ("Hello " + Recipient + "!");
+}
+```
 
 The method's name is myGreeting.  It's **public**, so it can be used or **called** from other classes.  Its type is **static**, required for all myBlock methods.
 
