@@ -25,15 +25,15 @@ Click the large **plus-sign icon** to open a new file; call it **SampleMyBlocks.
 
 In the work area you see a simple/empty Java program.
 
-Line 1 shows the default storage folder 'teamcode', and Line 4 shows the **class name**, same as the filename.  It's **_public_** so other classes can access it.  Notice the **left curly brace** at Line 4 and **right curly brace** at Line 7.  Place all your code between these curly braces.
+Line 1 shows the default storage folder 'teamcode', and Line 4 shows the **class name**, same as the filename.  It's ```public``` so other classes can access it.  Notice the **left curly brace** at Line 4 and **right curly brace** at Line 7.  Place all your code between these curly braces.
 
-> Programming note: A **class** describes **methods** (actions) and **variables** (properties) that can be used by **objects** (examples or **instances** of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and variables 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.
+> <i>Programming note: A **class** describes **methods** (actions) and **variables** (properties) that can be used by **objects** (examples or **instances** of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and variables 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.</i>
 
-After the class name, type **extends BlocksOpModeCompanion**.  This declares your new class as a **subclass** or **child** of a higher or **parent** class, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
+After the class name, type ```extends BlocksOpModeCompanion```.  This declares your new class as a **subclass** or **child** of a higher or **parent** class, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
 
-When you enter that line, the OBJ software automatically creates an **_import_** statement, making the parent class available.  Convenient!
+When you enter that line, the OBJ software automatically creates an ```import``` statement, making the parent class available.  Convenient!
 
-> Programming note: the classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, gamepad1 and gamepad2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.
+> <i>Programming note: the classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, gamepad1 and gamepad2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.</i>
 
 Inside the curly braces, type new lines as follows:
 
@@ -45,7 +45,7 @@ Inside the curly braces, type new lines as follows:
 )
 ```
 
-These are optional labels to appear on your new myBlock; you'll see below.  If you don't want to use any of these features, you still need the **annotation** line **@ExportToBlocks**.
+These are optional labels to appear on your new myBlock; you'll see below.  Even if you don't want to use any of these features, you still need the **annotation** line ```@ExportToBlocks```.
 
 Now you're ready to create the method, namely your first myBlock.  Type the following lines:
 
@@ -55,59 +55,53 @@ public static String myGreeting (String greetingRecipient)  {
 }
 ```
 
-The method's name is myGreeting.  It's **public**, so it can be used or **called** from other classes.  Its type is **static**, required for all myBlock methods.
+The method's name is ```myGreeting```.  It's ```public```, so it can be used or **called** from other classes.  Its type is ```static```, required for all myBlock methods.
 
-The first usage of the word **String** indicates the method gives or **returns** one **output** of type String or text.  The second usage is inside the parentheses, indicating the method takes one **input** named greetingRecipient, also of type String.
+The first usage of the word ```String``` indicates the method gives or **returns** one **output** of type String or text.  The second usage is inside the parentheses, indicating the method takes one **input** named ```greetingRecipient```, also of type String.
 
-> Programming note: the method's name and list of parameters (inside the parentheses) is together called the **method signature**.
+> <i>Programming note: the method's name and list of parameters (inside the parentheses) is together called the **method signature**.</i>
 
 The method contains only one line of instruction.  Three text items are joined to form a single text string.  The middle text item is the input parameter greetingRecipient, to be entered by the Blocks user.  The longer combined string is returned to the program that called this method.  Namely, the combined string is provided to the Block that uses your new myBlock.
 
-That's it for the Java!  Click the wrench icon to **Build Everything** including your new class.  If there are error messages, read carefully and fix any mistakes.  When you see "Build Successful!", your new myBlock is ready to use.
+That's it for the Java!  Click the wrench icon to **_Build Everything_** including your new class.  If there are error messages, read carefully and fix any mistakes.  When you see "Build Successful!", your new myBlock is ready to use.
 
 # Run the myBlock
 
-Click the Blocks tab, open a new OpMode called Test_myBlocks_v01.  Don't choose a Sample OpMode.
+Click the Blocks tab, create a new OpMode, call it Test_myBlocks_v01.  Don't choose a Sample OpMode.
 
 You will now see a new menu choice at the bottom, called **Java Classes**.  Open that, to see the class you created, called SampleMyBlocks.  Click that, to see your new myBlock.  Drag it out to the work area.
 
 This myBlock has one grey input field or **socket**, containing the letter A to indicate a String or text input.  Type the greeting recipient, **World**.
 
-This myBlock has one output, in String or text format.  From the **Telemetry** menu under Utilities, pull out the **addData** Block that displays text.  Place it in the loop section of your OpMode, before Telemetry.update.
+This myBlock has one output, in String or text format.  From the **Telemetry** menu under Utilities, pull out the ```addData``` Block that displays text.  Place it in the ```Repeat while``` (loop) section of your OpMode, before ```Telemetry.update```.
 
-In the "key" field, type **A greeting for you**.  In the "text" field, connect your new myBlock with recipient **World**.
+In the ```key``` field, type **A greeting for you**.  In the ```text``` field, connect your new myBlock with recipient **World**.
 
-Save and run the OpMode, look at the Driver Station (DS) screen to see the full greeting. Congratulations!  You are now an OnBotJava programmer and myBlocks creator.
+Save and run the OpMode, look at the Driver Station (DS) screen to see the full greeting. **Congratulations!**  You are now an OnBotJava programmer and myBlocks creator.
 
-> For extra fun: try the Telemetry.speak Block, followed by a 1500 millisecond **.sleep** command.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).
+> <i>For extra fun: try the Telemetry.speak Block, followed by a 1500 millisecond ```.sleep``` command.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).</i>
 
 <br>
 
 # Annotation Details
 
-The required **annotation** @ExportToBlocks has optional fields, which may be listed in any order.  These fields allow a myBlock to have a custom comment, tooltip, and parameter labels.
+The required **annotation** ```@ExportToBlocks``` has optional fields, which may be listed in any order.  These fields allow a myBlock to have a custom comment, tooltip, and parameter labels.
 
 <p align="center">[[/images/0012-BlockWithBenefits_v01.png|myBlock with new features]]<p>
 
-Note: the two tooltips don't both appear at the same time; each appears with a mouseover (hovering the mouse cursor over an image or icon). The myBlock tooltip (at left) is custom, the socket tooltip (at right) is auto-generated based on parameter type.
+Note: the two tooltips don't both appear at the same time; each appears with a **mouseover** (hovering the mouse cursor over an image or icon). The myBlock tooltip (at left) is custom, the socket tooltip (at right) is auto-generated based on parameter type.
 
-### Comments
+### Comment
+- The **comment** text appears in a balloon when the Blocks user clicks the blue question-mark icon.  Tell the user how to use your myBlock.  Must be entered on a **single line**, with no line breaks.
+- The blue icon will appear only if a custom comment is specified.  The Blocks user can add and remove the blue icon, and can edit its text in the (re-sizeable) balloon.
 
-The **comment** text appears in a balloon when the Blocks user clicks the blue question-mark icon.  Tell the user how to use your myBlock.  Must be entered on a **single line**, no line breaks.
-
-The blue icon will appear only if a custom comment is specified.  The Blocks user can add and remove the blue icon, and can edit its text in the (re-sizeable) balloon.
-
-### Tooltips
-
-The **tooltip** text appears when the Blocks user hovers the mouse cursor over the myBlock.  Every Block has a short tooltip to suggest its purpose.  Must be entered on a **single line**, no line breaks.
-
-If a custom tooltip is not specified, the default tooltip will name the method, its enclosing class, and return type.
+### Tooltip
+- The **tooltip** text appears when the Blocks user hovers the mouse cursor over the myBlock.  Every Block has a short tooltip to suggest its purpose.  Must be entered on a **single line**, with no line breaks.
+- If a custom tooltip is not specified, the default tooltip will name the method, its enclosing class, and return type.
 
 ### Parameter Labels
-
-The **parameterLabels** text appears on the myBlock, each next to its grey input **socket**.  Multiple labels are separated by a comma.  Line breaks may be used between labels.
-
-For a single parameter, this also works: parameterLabels = "sampleParameter".
+- The **parameterLabels** text appears on the myBlock, each next to its grey input **socket**.  Multiple labels are separated by a comma.  Line breaks may be used between labels.
+- For a single parameter, this also works: ```parameterLabels = "sampleParameter"```.
 
 
 ***
@@ -121,19 +115,19 @@ If the number of parameter labels does not match the actual number of Java param
 
 A myBlock may have up to 21 parameters... not recommended!  Keep things simple.
 
-Again, the annotation @ExportToBlocks **must** appear immediately before each myBlock method, even if not using the optional fields.
+Again, the annotation ```@ExportToBlocks``` **must** appear immediately before each myBlock method, even if not using the optional fields.
 
 # Editing a myBlock
 
-If you edit and re-build a myBlock's Java code, you may or may not need to replace that myBlock in the Blocks OpMode.  It depends on whether you change the myBlock's visible or external features: annotation fields, input parameters or returned outputs.
+If you edit and re-build a myBlock's Java code, you might need to replace that myBlock in the Blocks OpMode.  It depends on whether you change the myBlock's visible or external features: annotation fields, input parameters or returned outputs.
 
-If your Java change does affect external features, its updated myBlock is available only from the Java Classes menu in Blocks.  Any such myBlock **already placed in an OpMode** is obsolete and will generate a Blocks warning; replace it with the new myBlock.  In some cases you may need to re-open the OpMode from the top-level Blocks listing.
+If your Java change <u>does</u> affect external features, its updated myBlock is available only from the Java Classes menu in Blocks.  Any such myBlock **already placed in an OpMode** is obsolete and will generate a Blocks warning; replace it with the new myBlock.  In some cases you may need to re-open the OpMode from the top-level Blocks listing.
 
 If your edit affects only the myBlock's internal processing, it **will update** automatically after "Build Everything".  In that case, it doesn't need to be replaced with a fresh version from the Java Classes menu.  In fact, you don't even need to click Save OpMode in the Blocks screen.  You can simply re-run the OpMode on the Driver Station, without re-selecting it from the list of OpModes.  Just click INIT and Start; the edited myBlock will run.  Really!  This allows very fast testing of minor/internal changes to the myBlock.
 
-In any case, consider adding **versions** to your myBlock names, such as myGreeting_v01.    Copy and paste before editing, to keep all related myBlock methods in the same Java class.  All uniquely named versions will be available in the Java Classes menu, under that single classname (e.g. SampleMyBlocks, Team8604MyBlocks, DrivingMyBlocks, etc.).
+In any case, consider adding **versions** to your myBlock names, such as myGreeting_v01.    Copy and paste before editing, to keep all related myBlock methods in the same Java class.  In Blocks, all uniquely named versions will be available in the Java Classes menu, under that single classname (e.g. SampleMyBlocks, Team8604MyBlocks, DrivingMyBlocks, etc.).
 
-In that single class, each myBlock method must follow its own annotation @ExportToBlocks.  That class may contain other methods that are not myBlocks; omit the annotation before any non-myBlock methods.  Such methods might be used to initialize variables, or might be (shared) submethods called by one or more myBlocks.
+In that single class, each myBlock method must appear <u>after</u> its own annotation ```@ExportToBlocks```.  That class may contain other methods that are not myBlocks; omit the annotation before any non-myBlock methods.  Such methods might be used to initialize variables, or might be (shared) submethods called by one or more myBlocks.
 
 <br>
 
@@ -149,17 +143,17 @@ In that single class, each myBlock method must follow its own annotation @Export
 This sample myBlock has non-functional parameters added to illustrate **type** variations.  (Disregard its function, now offered by a regular Block.)
 <p align="center">[[/images/0160-batteryVoltage_v4.png|battery voltage v4-circle-small]]<p>
 
-Notice that the Java **parameters** <i>uno</i>, <i>parola</i> and <i>verita</i> have **myBlock labels** One, Word and Truth.  They are allowed to be different.
+Notice that the Java **parameters** ```uno```, ```parola``` and ```verita``` have **myBlock labels** ```One```, ```Word``` and ```Truth```.  They are allowed to be different.
 
 The **comment** field explains this myBlock to the user, who can edit or delete the comment.  Its Java text appears 'rolled over' only for display here; it must be entered as a single line of text.
 
 A myBlock **tooltip** should be brief.
 
-Each socket shows a default value of its parameter type, with a corresponding tooltip.  As shown in the method signature, parameter <i>uno</i> is Java type **double** (a number), <i>parola</i> is type **String** (text), and <i>verita</i> is type **boolean** (true or false).
+Each socket shows a default value of its parameter type, with a corresponding tooltip.  As shown in the method signature, parameter ```uno``` is Java type ```double``` (a number), ```parola``` is type ```String``` (text), and ```verita``` is type ```boolean``` (true or false).
 
 Again, the four tooltips don't all appear at the same time; each appears with a mouseover.
 
-> Programming tip: In this example, the variable batteryVoltage is declared and initialized **outside** the method, and thus could be used by other methods in this class.
+> Programming tip: In this example, the variable ```batteryVoltage``` is declared and initialized **outside** the method, and thus could be used by other methods in this class.
 
 # Suggestions for efficiency
 
@@ -171,15 +165,15 @@ To reduce the 'overhead' processing cost of myBlocks, consider these guidelines.
 
 # More tips
 
-1.  The **Java class** name can be short and generic such as MyBlocks or Utilities.  It would contain many or all myBlocks to be available in an Op Mode, not just one myBlock per the example above.  That class must be _public_ and _static_, must **not** be _abstract_, and must be created/stored in the org.firstinspires.ftc.teamcode package.
+1.  The **Java class** name can be short and generic such as MyBlocks or Utilities.  It would contain many or all myBlocks to be available in an Op Mode, not just one myBlock per the example above.  That class must be ```public``` and ```static```, must **not** be ```abstract```, and must be created/stored in the ```org.firstinspires.ftc.teamcode``` package.
 
-2. If your myBlock method uses a parameter declared as type _boolean_ or _java.lang.Boolean_, the myBlock's input socket will accept any Block that returns (supplies) a Boolean value.
+2. If your myBlock method uses a parameter declared as type ```boolean``` or ```java.lang.Boolean```, the myBlock's input socket will accept any Block that returns (supplies) a Boolean value.
 
-3. For method parameters declared as _float_, _java.lang.Float_, _double_, or _java.lang.Double_, the myBlock will accept any input Block that returns a number.
+3. For method parameters declared as ```float```, ```java.lang.Float```, ```double```, or ```java.lang.Double```, the myBlock will accept any input Block that returns a number.
 
-4. For method parameters declared as _byte_, _java.lang.Byte_, _short_, _java.lang.Short_, _int_, _java.lang.Integer_, _long_, or _java.lang.Long_, the myBlock will accept any input Block that returns a number and will round that value to the nearest whole number.
+4. For method parameters declared as ```byte```, ```java.lang.Byte```, ```short```, ```java.lang.Short```, ```int```, ```java.lang.Integer```, ```long```, or ```java.lang.Long```, the myBlock will accept any input Block that returns a number and will round that value to the nearest whole number.
 
-5. If your myBlock method uses a parameter with only one text character, you may use (instead of type String) type _char_ or _java.lang.Character_.  In that case, the myBlock's input socket will accept any Block that returns text and will only use the first character in the text string.
+5. If your myBlock method uses a parameter with only one text character, you may use (instead of type ```String```) type ```char``` or ```java.lang.Character```.  In that case, the myBlock's input socket will accept any Block that returns text and will only use the first character in the text string.
 
 ====================
 
@@ -191,7 +185,7 @@ The servo's name could be hard-coded into the Java method, requiring that you sp
 
 [ IMAGE ]
 
-The user must enter the **device name** to match the configuration file.  Those names are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing that device's name.  For example, a green "set .Position" Block will offer all configured servo names.
+The user must enter the **device name** to match the configuration file.  Those names are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing that device's name.  For example, a green ```set .Position``` Block will offer all configured servo names.
 
 A fully commented version of this Java program is provided here xxx. 
 
@@ -242,9 +236,9 @@ In this (silly) example, the DS phone gives an **audio response** when the robot
 
 Its Java code is [posted here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v07_testing.java).
 
-> Programming tip: unlike primitive types, Strings must be compared with **Object.equals()** rather than **==**.  That's because a **text** parameter is actually an object or instance of the String class, which has its own methods equivalent to basic Java operators like "==", ">", "<", etc.
+> <i>Programming tip: unlike primitive types, Strings must be compared with ```Object.equals()``` rather than ```==```.  That's because a **text** parameter is actually an object or instance of the String class, which has its own methods equivalent to basic Java operators like ```==```, ```>```, ```<```, etc.</i>
 
-Using **sleep()** is generally discouraged but popular with new programmers coming to Java from Blocks.  The posted code reflects a poor effort to call sleep() in a myBlock; the mistake was using the class name LinearOpMode instead of the automatically passed object name linearOpMode.  Got it working but not simply.  Anyway it's usually better to use [timers](https://github.com/WestsideRobotics/FTC-Timers/wiki).  In this example myBlock, sleep() was used to make the audio prompt uninterruptible (for 1 of the 4 options).  A later test version v09 gets it right, with simple calls to linearOpMode.sleep().
+Using ```sleep()``` is generally discouraged but popular with new programmers coming to Java from Blocks.  The posted code reflects a poor effort to call ```sleep()``` in a myBlock; the mistake was using the class name ```LinearOpMode``` instead of the automatically passed object name ```linearOpMode```.  Got it working but not simply.  Anyway it's usually better to use [timers](https://github.com/WestsideRobotics/FTC-Timers/wiki).  In this example myBlock, ```sleep()``` was used to make the audio prompt uninterruptible (for 1 of the 4 options).  A later test version v09 gets it right, with simple calls to ```linearOpMode.sleep()```.
 
 Reminder, one or more standalone (void) myBlocks can **call a non-myBlock method** in the same class.  Consider this if you have multiple myBlocks that perform a shared internal process.  This is a good programming practice in general, not specifically related to myBlocks.
 
@@ -256,13 +250,13 @@ ALSO TRUE FOR A MYBLOCK THAT RETURNS A VALUE?
 
 # Example #4a: wiggleServo
 
-This myBlock tests **linearOpMode** and **hardwareMap**, namely how to access configured motors, servos, sensors, etc.  Previous example myBlocks had tested telemetry and gamepads.  
+This myBlock tests ```linearOpMode``` and ```hardwareMap```, namely how to access configured motors, servos, sensors, etc.  Previous example myBlocks had tested <i>telemetry</i> and <i>gamepads</i>.  
 
 <p align="center">[[/images/0210-wiggleServo_v09.png|wiggleServo v09]]<p>
 
-In this simple example ([v09 code is here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v09_hardwareMap_OBJ.java)), using hardwareMap requires the Java student developer to already know the **name** of the device in the configuration file.
+In this simple example ([v09 code is here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v09_hardwareMap_OBJ.java)), using ```hardwareMap``` requires the Java student developer to already know the **name** of the device in the configuration file.
 
-This v09 example also correctly uses **linearOpMode.sleep()**.
+This v09 example also correctly uses ```linearOpMode.sleep()```.
 
 ***
 
@@ -294,7 +288,7 @@ The file and its data exist apart from the FTC apps and OpModes.  Write and read
 
 # Summary
 
-In general, myBlocks now provide access to the full range of Java commands in the FTC Software Development Kit (SDK).  The FTC Javadoc reference documentation is available [here](https://first-tech-challenge.github.io/FtcRobotController/).
+In general, myBlocks now provide access to the full range of Java commands in the FTC **Software Development Kit (SDK)**.  The FTC **Javadoc** reference documentation is available [here](https://first-tech-challenge.github.io/FtcRobotController/).
 
 # Program-wide Benefits
 
@@ -318,27 +312,25 @@ In general, myBlocks now provide access to the full range of Java commands in th
 
 4. Control the LED flashlight on the RC phone.
 
-5. Could telemetry.speak have a myBlock equivalent of AndroidTextToSpeech.isSpeaking()?
+5. Could telemetry.speak have a myBlock equivalent of ```AndroidTextToSpeech.isSpeaking()```?
 
 6. One of the above examples controls a servo specified by the user.  This could lead to a family of separate myBlocks to interact with 1 device, 2 devices, etc.  Or a generic single myBlock could interact with, say, up to 4 DC motors.  The Java method would process only those DC motors with a filled-in parameter name.
 
-Suggestion: start by programming myBlocks that do what an existing Block can do.
-
-Note: This myBlock does **not** accomplish anything that couldn't be done with regular Blocks.  It's an open question whether myBlocks will also be used as a 'tidy' replacement for Functions.
+Suggestion: start by programming myBlocks that do what an existing Block can do.  Later, add functions that were not available with regular Blocks.
 
 =================
 
 # Advanced: classes the hard way
 
-As shown above, the myBlocks Java class can extend the class **BlocksOpModeCompanion**.  This is very convenient if the Java methods will use these objects: opMode, linearOpMode, hardwareMap, telemetry, gamepad1 or gamepad2.  (They probably will!)
+As shown above, the myBlocks Java class can extend the class ```BlocksOpModeCompanion```.  This is very convenient if the Java methods will use any of these objects: ```opMode```, ```linearOpMode```, ```hardwareMap```, ```telemetry```, ```gamepad1``` or ```gamepad2```.  (They probably will!)
 
 If you have a reason to **not use** BlocksOpModeCompanion, any of its 6 included classes can be manually declared, as described here.
 
 There are at least <u>3 ways</u> to access these special types.
 
-1. State each parameter **in the method signature**.  In the worst case, this makes 4 sockets on the myBlock, or 6 sockets if gamepad1 and gamepad2 are added.  That's a physically large block, with pre-filled sockets that seem (to the user) to have no purpose.  See largeBlock example below.
+1. State each parameter **in the method signature**.  In the worst case, this makes 4 sockets on the myBlock, or 6 sockets if ```gamepad1``` and ```gamepad2``` are added.  That's a physically large block, with pre-filled sockets that seem (to the user) to have no purpose.  See largeBlock example below.
 
-2. Declare the parameters (not OpMode and LinearOpMode) **outside** the method, assign them inside the method.  This reduces the myBlock to 1 socket.
+2. Declare the parameters (not ```OpMode``` and ```LinearOpMode```) **outside** the method, assign them inside the method.  This reduces the myBlock to 1 socket.
 <p align="center">[[/images/0003-smallerBlock-header.png|smaller Block]]
 
 3. Bring everything **inside** the method.  Still just 1 socket.  See smallBlock example below.
