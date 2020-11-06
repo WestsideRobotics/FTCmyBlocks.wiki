@@ -15,17 +15,17 @@ Also, myBlocks programming allows some team members to begin learning and using 
 
 Hats off to Google engineer [Liz Looney](https://github.com/lizlooney) for this major development!
 
-# Notes on Java
+### Notes on Java
+- This tutorial builds myBlocks with [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial), a programming tool running on the RC phone or Control Hub.  Any student already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same programming.
+- This tutorial does <u>not</u> teach [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) or OnBotJava (OBJ), beyond the bare minimum needed for basic myBlocks.
 
-This tutorial build myBlocks with OnBotJava, a programming tool running on the RC phone or Control Hub.  Any student already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same programming.
-
-This tutorial does <u>not</u> teach [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) or [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial) (OBJ), beyond the bare minimum needed for basic myBlocks.
-
-# Simple Example
+# Simple Example: create myGreeting
 
 Start with a simple myBlock that creates a greeting "Hello World" (of course!).
 
-Open a Chrome browser connected via Wi-Fi to an RC phone or Control Hub.  Go to the address http://192.168.49.1:8080 (RC) or http://192.168.43.1:8080 (CH), and click the OnBotJava tab.
+Open a Chrome browser connected via Wi-Fi to an RC phone or Control Hub.  Go to the address **http://192.168.49.1:8080** (RC) or **http://192.168.43.1:8080** (CH), and click the OnBotJava tab.
+
+> Note: a computer can usually connect to only <u>one</u> Wi-Fi network at a time.  To follow this tutorial while programming, first allow this single web page to load completely, then connect to the RC phone or Control Hub.  If you need internet <u>and</u> FTC programming together, connect an Ethernet cable to an internet router.
 
 Click the large **plus-sign icon** to open a new file; call it **SampleMyBlocks.java**.  Use the default 'teamcode' folder location.  Don't choose a Sample OpMode, and use the default setting 'Not an OpMode'.  Click OK.
 
@@ -83,19 +83,35 @@ The method contains only one line of instruction.  Three text items are joined t
 
 That's it for the Java!  Click the wrench icon to **_Build Everything_** including your new class.  If there are error messages, read carefully and fix any mistakes.  When you see "Build Successful!", your new myBlock is ready to use.
 
-# Run the myBlock
+# Simple Example: run myGreeting
 
-Click the Blocks tab, create a new OpMode, call it Test_myBlocks_v01.  Don't choose a Sample OpMode.
+In the browser still connected to the RC phone or Control Hub,
+- click the **Blocks** tab
+- click **Create New OpMode**, name it **Test_myBlocks_v01**
+- use the default Sample, called **BasicOpMode**
+- click **OK**
+
+<p align="center">[[/images/a0160-Hello-run-create-arrow.png|Create New OpMode]]<p>
 
 You will now see a new menu choice at the bottom, called **Java Classes**.  Open that, to see the class you created, called SampleMyBlocks.  Click that, to see your new myBlock.  Drag it out to the work area.
 
+<p align="center">[[/images/a0170-Hello-run-menu-arrow.png|myBlock menu]]<p>
+
 This myBlock has one grey input field or **socket**, containing the letter A to indicate a String or text input.  Type the greeting recipient, **World**.
 
-This myBlock has one output, in String or text format.  From the **Telemetry** menu under Utilities, pull out the ```addData``` Block that displays text.  Place it in the ```Repeat while``` (loop) section of your OpMode, before ```Telemetry.update```.
+This myBlock has one output, in String or text format.  To display this output, look under **Utilities** in the **Telemetry** menu.  Drag out the ```Telemetry.addData``` Block that **displays text** (not numbers). 
 
-In the ```key``` field, type **A greeting for you**.  In the ```text``` field, connect your new myBlock with recipient **World**.
+In the ```key``` socket, type **A greeting for you**.  For the ```text``` socket, drag and connect your new myBlock.  The myBlock's **text output** will be read and displayed by the **text** version of the ```Telemetry.addData``` Block.
 
-Save and run the OpMode, look at the Driver Station (DS) screen to see the full greeting. **Congratulations!**  You are now an OnBotJava programmer and myBlocks creator.
+<p align="center">[[/images/a0180-Hello-run-telemetry-circle.png|myBlock telemetry]]<p>
+
+Place these Blocks in the ```Repeat while``` (loop) section of your OpMode, before ```Telemetry.update```.  Click **Save OpMode**.
+
+<p align="center">[[/images/a0190-Hello-run-OpMode-circle.png|complete myBlock OpMode]]<p>
+
+On the Driver Station or DS phone, select this OpMode called Test_myBlocks_v01, click **INIT** and the **Start Arrow**.  Look at the Driver Station (DS) screen to see the traditional greeting for new programmers.
+
+**Congratulations!**  You are now an OnBotJava programmer and myBlocks creator.
 
 > <i>For extra fun: try the Telemetry.speak Block, followed by a 1500 millisecond ```.sleep``` command.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).</i>
 
