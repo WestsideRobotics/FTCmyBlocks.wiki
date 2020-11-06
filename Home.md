@@ -71,13 +71,13 @@ public static String myGreeting (String greetingRecipient)  {
 }
 ```
 
-The method's name is ```myGreeting```.  It's ```public```, so it can be used or **called** from other classes.  Its type is ```static```, required for all myBlock methods.
+The method's name is ```myGreeting```.  It is a ```public``` method, so it can be used or **called** from other classes.  And it's a ```static``` method, required for all myBlock methods.
 
 The first usage of the word ```String``` indicates the method gives or **returns** one **output** of type String or text.  The second usage is inside the parentheses, indicating the method takes one **input** named ```greetingRecipient```, also of type String.
 
 > <i>Programming note: the method's name and list of parameters (inside the parentheses) is together called the **method signature**.</i>
 
-The method contains only one line of instruction.  Three text items are joined to form a single text string.  The middle text item is the input parameter greetingRecipient, to be entered by the Blocks user.  The longer combined string is returned to the program that called this method.  Namely, the combined string is provided to the Block that uses your new myBlock.
+The method contains only one line of instruction: **three text items are joined to form a single text string**.  The middle text item is the input parameter greetingRecipient, to be entered by the Blocks user.  The longer combined string is returned to the program that called this method.  Namely, the combined string is provided to the Block that uses your new myBlock.
 
 <p align="center">[[/images/a0150-Hello-OBJ-full-arrows.png|complete myBlock class]]<p>
 
@@ -93,27 +93,27 @@ In the browser still connected to the RC phone or Control Hub,
 
 <p align="center">[[/images/a0160-Hello-run-create-arrow.png|Create New OpMode]]<p>
 
-You will now see a new menu choice at the bottom, called **Java Classes**.  Open that, to see the class you created, called SampleMyBlocks.  Click that, to see your new myBlock.  Drag it out to the work area.
+You will now see a new menu choice at the bottom, called **Java Classes**.  Open that, to see the class you created, called SampleMyBlocks.  Click that, and drag your new myBlock out to the work area.
 
 <p align="center">[[/images/a0170-Hello-run-menu-arrow.png|myBlock menu]]<p>
 
-This myBlock has one grey input field or **socket**, containing the letter A to indicate a String or text input.  Type the greeting recipient, **World**.
+<br>This myBlock has one grey input field or **socket**, containing the letter A to indicate a String or text input.  Type the greeting recipient, **World**.
 
-This myBlock has one output, in String or text format.  To display this output, look under **Utilities** in the **Telemetry** menu.  Drag out the ```Telemetry.addData``` Block that **displays text** (not numbers). 
+To display the myBlock's String or text output, look under **Utilities** for the **Telemetry** menu.  Drag out the **Telemetry.addData** Block that **displays text** (not numbers). 
 
-In the ```key``` socket, type **A greeting for you**.  For the ```text``` socket, drag and connect your new myBlock.  The myBlock's **text output** will be read and displayed by the **text** version of the ```Telemetry.addData``` Block.
+In the **```key```** socket, type **A greeting for you**.  At the **```text```** socket, drag and connect your new myBlock.  The myBlock's **text output** will be read and displayed by the **text** version of the Telemetry.addData Block.
 
 <p align="center">[[/images/a0180-Hello-run-telemetry-circle.png|myBlock telemetry]]<p>
 
-Place these Blocks in the ```Repeat while``` (loop) section of your OpMode, before ```Telemetry.update```.  Click **Save OpMode**.
+<br>Place these Blocks in the **repeat while** (loop) section of your OpMode, before **Telemetry.update**.  Click **Save OpMode**.
 
 <p align="center">[[/images/a0190-Hello-run-OpMode-circle.png|complete myBlock OpMode]]<p>
 
-On the Driver Station or DS phone, select this OpMode called Test_myBlocks_v01, click **INIT** and the **Start Arrow**.  Look at the Driver Station (DS) screen to see the traditional greeting for new programmers.
+<br>On the Driver Station or DS phone, select this OpMode called Test_myBlocks_v01, touch **INIT** and the **Start Arrow**.  Look at the Driver Station (DS) screen to see the traditional greeting for new programmers.
 
-**Congratulations!**  You are now an OnBotJava programmer and myBlocks creator.
+**<i>Congratulations!</i>**  You are now an OnBotJava programmer and myBlocks creator.
 
-> <i>For extra fun: try the Telemetry.speak Block, followed by a 1500 millisecond ```.sleep``` command.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).</i>
+> <i>For extra fun: try the **Telemetry.speak** Block, followed by a 1500 millisecond **```.sleep```** Block.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).</i>
 
 <br>
 
