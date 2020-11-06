@@ -31,15 +31,17 @@ Click the large **plus-sign icon** to open a new file; call it **SampleMyBlocks.
 
 <p align="center">[[/images/a0120-Hello-OBJ-circle.png|new myBlocks class]]<p>
 
-In the work area you see a simple/empty Java program.
+<br>In the work area you see a simple/empty Java program.
 
 <p align="center">[[/images/a0130-Hello-OBJ-empty.png|empty myBlocks class]]<p>
 
 Line 1 shows the default storage folder 'teamcode', and Line 4 shows the **class name**, same as the filename.  It's ```public``` so other classes can access it.  Notice the **left curly brace** at Line 4 and **right curly brace** at Line 7.  Place all your code between these curly braces.
 
+The two forward-slash marks **//** indicate a **comment line**, all ignored by the Java software.  Good programmers use lots of comments, to communicate with your FTC teammates and with **your future self**!  You will not remember every little detail of your programs... and will thank yourself later for commenting heavily!
+
 > <i>Programming note: A **class** describes **methods** (actions) and **variables** (properties) that can be used by **objects** (examples or **instances** of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and variables 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.</i>
 
-After the class name, type ```extends BlocksOpModeCompanion```.  This declares your new class as a **subclass** or **child** of a higher or **parent** class, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
+After the class name, type ```extends BlocksOpModeCompanion```.  This declares your new class as a **subclass** or **child** of a higher **superclass** or **parent**, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
 
 <p align="center">[[/images/a0140-Hello-OBJ-extends-circle.png|extend class]]<p>
 
