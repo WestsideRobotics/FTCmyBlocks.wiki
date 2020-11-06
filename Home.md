@@ -95,7 +95,7 @@ In the browser still connected to the RC phone or Control Hub,
 
 You will now see a new menu choice at the bottom, called **Java Classes**.  Open that, to see the class you created, called SampleMyBlocks.  Click that, and drag your new myBlock out to the work area.
 
-<p align="center">[[/images/a0170-Hello-run-menu-arrow.png|myBlock menu]]<p>
+<p align="center">[[/images/a0170-Hello-run-menu-arrows.png|myBlock menu]]<p>
 
 <br>This myBlock has one grey input field or **socket**, containing the letter A to indicate a String or text input.  Type the greeting recipient, **World**.
 
@@ -111,7 +111,9 @@ In the **```key```** socket, type **A greeting for you**.  At the **```text```**
 
 <br>On the Driver Station or DS phone, select this OpMode called Test_myBlocks_v01, touch **INIT** and the **Start Arrow**.  Look at the Driver Station (DS) screen to see the traditional greeting for new programmers.
 
-**<i>Congratulations!</i>**  You are now an OnBotJava programmer and myBlocks creator.
+<p align="center">[[/images/a0200-Hello-run-screenshot-circle.png|DS screenshot]]<p>
+
+<br>**<i>Congratulations!</i>**  You are now an OnBotJava programmer and myBlocks creator.
 
 > <i>For extra fun: try the **Telemetry.speak** Block, followed by a 1500 millisecond **```.sleep```** Block.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).</i>
 
