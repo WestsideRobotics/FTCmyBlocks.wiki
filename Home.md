@@ -3,7 +3,13 @@
 
 This tutorial shows how to make **custom FTC Blocks**, to be used in regular Blocks programs.  These **"myBlocks"** are programmed in Java, with OnBotJava or Android Studio.
 
+<p align="center">[[/images/a0100-introSample.png|sample myBlock, return void]]
+<br><i><b>sample myBlock: operate a servo, no value returned</b></i><p>
+
 A myBlock can add advanced capability previously available only to teams using all-Java code.  Or, a single myBlock can serve as a 'super-Function', containing robot instructions that previously needed many regular Blocks.  Now your team's Blocks code can be more powerful, and simpler!
+
+<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
+<br><i><b>sample myBlock, returns encoder target value based on inputs</b></i><p>
 
 Also, myBlocks programming allows some team members to begin learning and using Java, contributing valuable new features.  The other team members can continue learning and working in Blocks, producing the team's official code.  Nobody is held back, or left behind.
 
@@ -23,7 +29,11 @@ Open a Chrome browser connected via Wi-Fi to an RC phone or Control Hub.  Go to 
 
 Click the large **plus-sign icon** to open a new file; call it **SampleMyBlocks.java**.  Use the default 'teamcode' folder location.  Don't choose a Sample OpMode, and use the default setting 'Not an OpMode'.  Click OK.
 
+<p align="center">[[/images/a0120-Hello-OBJ-circle.png|new myBlocks class]]<p>
+
 In the work area you see a simple/empty Java program.
+
+<p align="center">[[/images/a0130-Hello-OBJ-empty.png|empty myBlocks class]]<p>
 
 Line 1 shows the default storage folder 'teamcode', and Line 4 shows the **class name**, same as the filename.  It's ```public``` so other classes can access it.  Notice the **left curly brace** at Line 4 and **right curly brace** at Line 7.  Place all your code between these curly braces.
 
@@ -31,7 +41,9 @@ Line 1 shows the default storage folder 'teamcode', and Line 4 shows the **class
 
 After the class name, type ```extends BlocksOpModeCompanion```.  This declares your new class as a **subclass** or **child** of a higher or **parent** class, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
 
-When you enter that line, the OBJ software automatically creates an ```import``` statement, making the parent class available.  Convenient!
+<p align="center">[[/images/a0140-Hello-OBJ-extends-circle.png|extend class]]<p>
+
+When you enter that line, the OBJ software **automatically** creates an ```import``` statement, making the parent class available.  Convenient!
 
 > <i>Programming note: the classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, gamepad1 and gamepad2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.</i>
 
@@ -46,6 +58,8 @@ Inside the curly braces, type new lines as follows:
 ```
 
 These are optional labels to appear on your new myBlock; you'll see below.  Even if you don't want to use any of these features, you still need the **annotation** line ```@ExportToBlocks```.
+
+When you typed that annotation, OBJ automatically added the ```import``` statement.
 
 Now you're ready to create the method, namely your first myBlock.  Type the following lines:
 
@@ -62,6 +76,8 @@ The first usage of the word ```String``` indicates the method gives or **returns
 > <i>Programming note: the method's name and list of parameters (inside the parentheses) is together called the **method signature**.</i>
 
 The method contains only one line of instruction.  Three text items are joined to form a single text string.  The middle text item is the input parameter greetingRecipient, to be entered by the Blocks user.  The longer combined string is returned to the program that called this method.  Namely, the combined string is provided to the Block that uses your new myBlock.
+
+<p align="center">[[/images/a0150-Hello-OBJ-full-arrows.png|complete myBlock class]]<p>
 
 That's it for the Java!  Click the wrench icon to **_Build Everything_** including your new class.  If there are error messages, read carefully and fix any mistakes.  When you see "Build Successful!", your new myBlock is ready to use.
 
