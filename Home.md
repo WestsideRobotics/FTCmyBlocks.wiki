@@ -128,20 +128,19 @@ The required **annotation** ```@ExportToBlocks``` has optional fields, which may
 Note: the two tooltips don't both appear at the same time; each appears with a **mouseover** (hovering the mouse cursor over an image or icon). The myBlock tooltip (at left) is custom, the socket tooltip (at right) is auto-generated based on parameter type.
 
 ### Comment
-- The **comment** text appears in a balloon when the Blocks user clicks the blue question-mark icon.  Tell the user how to use your myBlock.  Must be entered on a **single line**, with no line breaks.
+- The **comment** text appears in a balloon when the Blocks user clicks the blue question-mark icon.  Tell the user how to use your myBlock.
+- Must be entered on a **single line**, with no line breaks.
 - The blue icon will appear only if a custom comment is specified.  The Blocks user can add and remove the blue icon, and can edit its text in the (re-sizeable) balloon.
 
 ### Tooltip
-- The **tooltip** text appears when the Blocks user hovers the mouse cursor over the myBlock.  Every Block has a short tooltip to suggest its purpose.  Must be entered on a **single line**, with no line breaks.
+- The **tooltip** text appears when the Blocks user hovers the mouse cursor over the myBlock.  Every Block has a short tooltip to suggest its purpose.
+- Must be entered on a **single line**, with no line breaks.
 - If a custom tooltip is not specified, the default tooltip will name the method, its enclosing class, and return type.
 
 ### Parameter Labels
-- The **parameterLabels** text appears on the myBlock, each next to its grey input **socket**.  Multiple labels are separated by a comma.  Line breaks may be used between labels.
+- The **parameterLabels** text appears on the myBlock, each next to its grey input **socket**.
+- Multiple labels are separated by a comma.  Line breaks may be used between labels.
 - For a single parameter, this also works: ```parameterLabels = "sampleParameter"```.
-
-
-***
-
 
 In the Hello World example, you may have noticed that the parameter label **Recipient** was not the same as the Java input parameter name **greetingRecipient**.  They don't need to be the same.  One is for the Blocks user, the other is for the Java programmer.  Just list them in the correct/same order, so their meanings correspond.
 
@@ -161,22 +160,23 @@ If your Java change <u>does</u> affect external features, its updated myBlock is
 
 If your edit affects only the myBlock's internal processing, it **will update** automatically after "Build Everything".  In that case, it doesn't need to be replaced with a fresh version from the Java Classes menu.  In fact, you don't even need to click Save OpMode in the Blocks screen.  You can simply re-run the OpMode on the Driver Station, without re-selecting it from the list of OpModes.  Just click INIT and Start; the edited myBlock will run.  Really!  This allows very fast testing of minor/internal changes to the myBlock.
 
-In any case, consider adding **versions** to your myBlock names, such as myGreeting_v01.    Copy and paste before editing, to keep all related myBlock methods in the same Java class.  In Blocks, all uniquely named versions will be available in the Java Classes menu, under that single classname (e.g. SampleMyBlocks, Team8604MyBlocks, DrivingMyBlocks, etc.).
+In any case, consider adding **versions** to your myBlock names, such as myGreeting_v01.    Copy and paste before editing, to keep all related myBlock methods in the **same Java class**.  In Blocks, all uniquely named versions will be available in the Java Classes menu, under that single class name.
+
+Keep the class name short and generic, such as MyBlocks, SampleMyBlocks, Team8604MyBlocks, DrivingMyBlocks, etc.  It will contain all or many related myBlocks, not just one myBlock per the simple examples above.
 
 In that single class, each myBlock method must appear <u>after</u> its own annotation ```@ExportToBlocks```.  That class may contain other methods that are not myBlocks; omit the annotation before any non-myBlock methods.  Such methods might be used to initialize variables, or might be (shared) submethods called by one or more myBlocks.
 
-<br>
-
-# Summary of basic requirements
-
-- class extends BlocksOpModeCompanion
-- each myBlock method needs annotation @ExportToBlocks
-- method type is public static (must not be abstract)
+This tutorial has covered these basic requirements so far:
+- create/store in **org.firstinspires.ftc.teamcode** folder/package
+- class **extends BlocksOpModeCompanion**
+- each myBlock method needs annotation **@ExportToBlocks**
+- method must be **public** and **static** (must not be <i>abstract</i>)
 - replace myBlocks after external edits
 
-# Annotation example: parameter types
+# Annotation Example: parameter types
 
-This sample myBlock has non-functional parameters added to illustrate **type** variations.  (Disregard its function, now offered by a regular Block.)
+This sample myBlock shows more examples of **parameter types**.  Note: these are just 'dummy' parameters, and anyway this myBlock now has a regular Blocks replacement.
+
 <p align="center">[[/images/0160-batteryVoltage_v4.png|battery voltage v4-circle-small]]<p>
 
 Notice that the Java **parameters** ```uno```, ```parola``` and ```verita``` have **myBlock labels** ```One```, ```Word``` and ```Truth```.  They are allowed to be different.
@@ -191,29 +191,13 @@ Again, the four tooltips don't all appear at the same time; each appears with a 
 
 > Programming tip: In this example, the variable ```batteryVoltage``` is declared and initialized **outside** the method, and thus could be used by other methods in this class.
 
-# Suggestions for efficiency
+Here are more notes about **parameter types**:
+- If your myBlock method uses a parameter declared as type ```boolean``` or ```java.lang.Boolean```, the myBlock's input socket will accept any Block that returns (supplies) a Boolean value.
+- For method parameters declared as ```float```, ```java.lang.Float```, ```double```, or ```java.lang.Double```, the myBlock will accept any input Block that returns a number.
+- For method parameters declared as ```byte```, ```java.lang.Byte```, ```short```, ```java.lang.Short```, ```int```, ```java.lang.Integer```, ```long```, or ```java.lang.Long```, the myBlock will accept any input Block that returns a number and will round that value to the nearest whole number.
+- If your myBlock method uses a parameter with only **one text character**, you may use (instead of type ```String```) type ```char``` or ```java.lang.Character```.  In that case, the myBlock's input socket will accept any Block that returns text and will use **only the first character** in the text string.
 
-To reduce the 'overhead' processing cost of myBlocks, consider these guidelines.
-
-1.  Limit the number of parameters. If your myBlock needs certain information that won't change during the OpMode, use an initialize method that's called once at the start of the OpMode. The initialize method stores that information, to avoid repeatedly passing the same parameter each time the myBlock is called.
-
-2. Limit the number of method calls. Calling a single myBlock that does 5 tasks uses less overhead than calling 5 myBlocks that each do one task.
-
-# More tips
-
-1.  The **Java class** name can be short and generic such as MyBlocks or Utilities.  It would contain many or all myBlocks to be available in an Op Mode, not just one myBlock per the example above.  That class must be ```public``` and ```static```, must **not** be ```abstract```, and must be created/stored in the ```org.firstinspires.ftc.teamcode``` package.
-
-2. If your myBlock method uses a parameter declared as type ```boolean``` or ```java.lang.Boolean```, the myBlock's input socket will accept any Block that returns (supplies) a Boolean value.
-
-3. For method parameters declared as ```float```, ```java.lang.Float```, ```double```, or ```java.lang.Double```, the myBlock will accept any input Block that returns a number.
-
-4. For method parameters declared as ```byte```, ```java.lang.Byte```, ```short```, ```java.lang.Short```, ```int```, ```java.lang.Integer```, ```long```, or ```java.lang.Long```, the myBlock will accept any input Block that returns a number and will round that value to the nearest whole number.
-
-5. If your myBlock method uses a parameter with only one text character, you may use (instead of type ```String```) type ```char``` or ```java.lang.Character```.  In that case, the myBlock's input socket will accept any Block that returns text and will only use the first character in the text string.
-
-====================
-
-# Example: control hardware devices
+# Hardware Example: control a servo
 
 Here's a very simple example of controlling a servo.  The servo must already exist in the FTC app's **active configuration**.
 
@@ -354,7 +338,11 @@ In general, myBlocks now provide access to the full range of Java commands in th
 
 Suggestion: start by programming myBlocks that do what an existing Block can do.  Later, add functions that were not available with regular Blocks.
 
-=================
+# Advanced: tips for efficiency
+
+1. Limit the number of method calls. Calling a single myBlock that does 5 tasks uses less overhead than calling 5 myBlocks that each do one task.
+
+2. Limit the number of parameters. If your myBlock needs certain information that won't change during the OpMode, use an **initialize method** that's called once at the start of the OpMode. The initialize method stores that information, to avoid repeatedly passing the same parameter each time the myBlock is called.
 
 # Advanced: classes the hard way
 
