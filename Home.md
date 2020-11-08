@@ -1,5 +1,5 @@
 
-# Introduction
+# Introduction to myBlocks
 
 This tutorial shows how to make **custom FTC Blocks**, to be used in regular Blocks programs.  These **"myBlocks"** are programmed in Java, with OnBotJava or Android Studio.
 
@@ -23,7 +23,7 @@ Hats off to Google engineer [Liz Looney](https://github.com/lizlooney) for this 
 
 Start with a simple myBlock that creates a greeting "Hello World" (of course!).
 
-Open a Chrome browser connected via Wi-Fi to an RC phone or Control Hub.  Go to the address **http://192.168.49.1:8080** (RC) or **http://192.168.43.1:8080** (CH), and click the OnBotJava tab.
+Open a Chrome browser connected via Wi-Fi to a Robot Controller (RC) phone or Control Hub.  Go to the address **http://192.168.49.1:8080** (RC) or **http://192.168.43.1:8080** (CH), and click the **OnBotJava** tab.
 
 > Note: a computer can usually connect to only <u>one</u> Wi-Fi network at a time.  To follow this tutorial while programming, first allow this single web page to load completely, then connect to the RC phone or Control Hub.  If you need internet <u>and</u> FTC programming together, connect an Ethernet cable to an internet router.
 
@@ -47,7 +47,7 @@ After the class name, type ```extends BlocksOpModeCompanion```.  This declares y
 
 When you enter that line, the OBJ software **automatically** creates an ```import``` statement, making the parent class available.  Convenient!
 
-> <i>Programming note: the classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, gamepad1 and gamepad2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.</i>
+> <i>Programming note: the classes inherited from BlocksOpModeCompanion include opMode, linearOpMode, telemetry, hardwareMap, gamepad1 and gamepad2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.</i>
 
 Inside the curly braces, type new lines as follows:
 
@@ -199,15 +199,29 @@ Here are more notes about **parameter types**:
 
 # Hardware Example: control a servo
 
-Here's a very simple example of controlling a servo.  The servo must already exist in the FTC app's **active configuration**.
+Here's a very simple example to illustrate how a myBlock can access the robot hardware.  The Blocks user can enter the servo's name as a **parameter** of the myBlock.  
 
-The servo's name could be hard-coded into the Java method, requiring that you specify or already know that device's exact name -- which can't ever change.  Instead, this example allows the user to enter the servo's configuration name as a **parameter** of the myBlock.  
+<p align="center">[[/images/a0300-wiggle-OBJ-short.png|wiggle servo - Java code]]<p>
 
-[ IMAGE ]
+The Blocks user must enter the exact device name as it appears in the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
 
-The user must enter the **device name** to match the configuration file.  Those names are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing that device's name.  For example, a green ```set .Position``` Block will offer all configured servo names.
+<p align="center">[[/images/a0310-wiggle-myBlock.png|wiggle servo - myBlock]]<p>
 
-A fully commented version of this Java program is provided here xxx. 
+As an alternate, you could 'hard-code' the servo's name directly into the Java method, instead of the Blocks user entering the servo name as a parameter.
+
+PROs of hard-coding:
+- myBlock is simpler
+- Blocks user doesn't need to know or enter the servo name
+
+CONs of hard-coding:
+- you need to know the exact servo name in advance
+- if the name ever changes, your myBlock cannot find the servo
+
+> Note: As a programmer, you will constantly face choices like this, with pros and cons.  This is part of **User Interface** (UI) design, now a key professional skill and career path.
+
+A longer, fully commented version of this Java program is provided here xxx.   It illustrates using 5 of the 6 classes provided by BlocksOpModeCompanion.  This example, or the short version above, could be used in an OpMode like this:
+
+<p align="center">[[/images/a0320-wiggle-OpMode.png|wiggle servo - OpMode]]<p>
 
 # Simple Examples
 
