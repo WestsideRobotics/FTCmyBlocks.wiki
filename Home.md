@@ -154,7 +154,7 @@ Again, the annotation ```@ExportToBlocks``` **must** appear immediately before e
 
 # Editing a myBlock
 
-If you edit and re-build a myBlock's Java code, you might need to replace that myBlock in the Blocks OpMode.  It depends on whether you change the myBlock's visible or external features: annotation fields, input parameters or returned outputs.
+If you edit and re-Build a myBlock's Java code, you might need to **replace** that myBlock in the Blocks OpMode.  It depends on whether you change the myBlock's visible or external features: annotation fields, input parameters or returned outputs.
 
 If your Java change <u>does</u> affect external features, its updated myBlock is available only from the Java Classes menu in Blocks.  Any such myBlock **already placed in an OpMode** is obsolete and will generate a Blocks warning; replace it with the new myBlock.  In some cases you may need to re-open the OpMode from the top-level Blocks listing.
 
@@ -199,7 +199,7 @@ Here are more notes about **parameter types**:
 
 # Hardware Example: control a servo
 
-Here's a very simple example to illustrate how a myBlock can access the robot hardware.  The Blocks user can enter the servo's name as a **parameter** of the myBlock.
+Here's a very simple example to illustrate how a myBlock can access the robot hardware.  Here, the Blocks user enters the servo's name as a **parameter** of the myBlock.
 
 <p align="center">[[/images/a0300-wiggle-OBJ-short.png|wiggle servo - Java code]]<p>
 
@@ -207,7 +207,7 @@ Here's a very simple example to illustrate how a myBlock can access the robot ha
 
 Lines 10-11 must be entered in OBJ as a **single line**, split here for display only.
 
-Line 16 shows this method has 3 inputs and no outputs (keyword **void**).
+Line 16: this method has 3 inputs and no outputs (keyword **void**).
 
 Line 18 shows how to access **hardwareMap**, the configured devices list provided from BlocksOpModeCompanion.  That single line of Java does this:
 - declare (or **instantiate**) a new **object** called myServo, of type (class) Servo
@@ -216,9 +216,9 @@ Line 18 shows how to access **hardwareMap**, the configured devices list provide
 
 Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.
 
-Lines 21 and 23 show the object myServo using a method ```setPosition()``` from the Servo class.
+Lines 21 and 23: the object myServo uses a method ```setPosition()``` from the Servo class.
 
-Lines 22 and 24 show the object linearOpMode using a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
+Lines 22 and 24: the object linearOpMode uses a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
 
 The Blocks user must enter the exact device name from the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
 
@@ -298,24 +298,6 @@ Here's an [example](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master
 ALSO TRUE FOR A MYBLOCK THAT RETURNS A VALUE?
 
 ***
-
-# Example #4a: wiggleServo
-
-This myBlock tests ```linearOpMode``` and ```hardwareMap```, namely how to access configured motors, servos, sensors, etc.  Previous example myBlocks had tested <i>telemetry</i> and <i>gamepads</i>.  
-
-<p align="center">[[/images/0210-wiggleServo_v09.png|wiggleServo v09]]<p>
-
-In this simple example ([v09 code is here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v09_hardwareMap_OBJ.java)), using ```hardwareMap``` requires the Java student developer to already know the **name** of the device in the configuration file.
-
-This v09 example also correctly uses ```linearOpMode.sleep()```.
-
-***
-
-# Example #4b: Wiggle a **specified** Servo
-
-For this myBlock, the Blocks end-user **specifies which Servo** to operate. Unlike the previous Example #4a, this myBlock Java method does **not** have the device name hard-coded.
-
-<p align="center">[[/images/0220-wiggleServo_v10.png|wiggleServo v10]]<p>
 
 # Example: Read/Write File Access
 
