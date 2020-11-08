@@ -47,7 +47,7 @@ After the class name, type ```extends BlocksOpModeCompanion```.  This declares y
 
 When you enter that line, the OBJ software **automatically** creates an ```import``` statement, making the parent class available.  Convenient!
 
-> <i>Programming note: classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, Gamepad1 and Gamepad2.  All very useful!  Your myBlock method can directly use **objects** or **instances** of these classes without declaring them. Examples follow below.</i>
+> <i>Programming note: classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, and Gamepad.  All very useful!  Your myBlock method can directly use **objects** or **instances** of these classes without declaring them. Examples follow below.</i>
 
 Inside the curly braces, type new lines as follows:
 
@@ -236,7 +236,7 @@ CONs of hard-coding:
 
 > Note: As a programmer, you will constantly face choices like this, with pros and cons.  This is part of **User Interface** (UI) design, a key professional skill and career path.
 
-A longer, fully commented version of this Java program is provided [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v02.java).   It illustrates using 5 of the 6 classes provided by BlocksOpModeCompanion, including telemetry and the gamepads.  This longer example, or the short version above, could be used in an OpMode like this:
+A longer, fully commented version of this Java program is provided [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v02.java).   It illustrates using 5 of the 6 objects provided by BlocksOpModeCompanion, including telemetry and the gamepads.  This longer example, or the short version above, could be used in an OpMode like this:
 
 <p align="center">[[/images/a0320-wiggle-OpMode.png|wiggle servo - OpMode]]<p>
 
