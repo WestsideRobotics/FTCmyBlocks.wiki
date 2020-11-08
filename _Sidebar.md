@@ -1,7 +1,7 @@
 
 [![](images/Home/FIRSTTech_iconHorz_RGB.jpg)](https://ftcforum.firstinspires.org/)
 
-### [FTC myBlocks](Home)
+### [FTC myBlocks](https://github.com/WestsideRobotics/FTCmyBlocks/wiki)
 * [Introduction](#introduction-to-myblocks)
      * [Create myGreeting](#simple-example-create-mygreeting)
      * [Run myGreeting](#simple-example-run-mygreeting)
