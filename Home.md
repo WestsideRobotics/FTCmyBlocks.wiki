@@ -9,7 +9,7 @@ This tutorial shows how to make **custom FTC Blocks**, to be used in regular Blo
 A myBlock can add advanced capability previously available only to teams using all-Java code.  Or, a single myBlock can serve as a 'super-Function', containing robot instructions that previously needed many regular Blocks.  Now your team's Blocks code can be more powerful, and simpler!
 
 <p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
-<br><i><b>sample myBlock, returns encoder target value based on inputs</b></i><p>
+<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
 
 Also, myBlocks programming allows some team members to begin learning and using Java, contributing valuable new features.  The other team members can continue learning and working in Blocks, producing the team's official code.  Nobody is held back, or left behind.
 
@@ -47,7 +47,7 @@ After the class name, type ```extends BlocksOpModeCompanion```.  This declares y
 
 When you enter that line, the OBJ software **automatically** creates an ```import``` statement, making the parent class available.  Convenient!
 
-> <i>Programming note: the classes inherited from BlocksOpModeCompanion include opMode, linearOpMode, telemetry, hardwareMap, gamepad1 and gamepad2.  All very useful!  If your myBlock method uses any of these classes, they do not need to be declared in the method signature.</i>
+> <i>Programming note: classes inherited from BlocksOpModeCompanion include OpMode, LinearOpMode, Telemetry, HardwareMap, Gamepad1 and Gamepad2.  All very useful!  Your myBlock method can directly use **objects** or **instances** of these classes without declaring them. Examples follow below.</i>
 
 Inside the curly braces, type new lines as follows:
 
@@ -199,10 +199,11 @@ Here are more notes about **parameter types**:
 
 # Hardware Example: control a servo
 
-Here's a very simple example to illustrate how a myBlock can access the robot hardware.  The Blocks user can enter the servo's name as a **parameter** of the myBlock.  
+Here's a very simple example to illustrate how a myBlock can access the robot hardware.  The Blocks user can enter the servo's name as a **parameter** of the myBlock.
 
-<p align="center">[[/images/a0300-wiggle-OBJ-short.png|wiggle servo - Java code]]
-<br><i><b>Copy or download this code [here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v08_testing_standalone.java)</b></i>
+<p align="center">[[/images/a0300-wiggle-OBJ-short.png|wiggle servo - Java code]]<p>
+
+> Note: You may copy or download this Java code [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v01.java).
 
 Lines 10-11 must be entered in OBJ as a **single line**, split here for display only.
 
@@ -213,15 +214,13 @@ Line 18 shows how to access **hardwareMap**, the configured devices list provide
 - **get** the properties (methods and variables) of the named servo from hardwareMap
 - assign those properties to the new object myServo
 
-Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  The loop makes the specified servo move back and forth, using the specified duration and number of cycles.
+Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.
 
 Lines 21 and 23 show the object myServo using a method ```setPosition()``` from the Servo class.
 
 Lines 22 and 24 show the object linearOpMode using a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
 
-More extensive commenting is found in the longer example mentioned below.
-
-The Blocks user must enter the exact device name as it appears in the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
+The Blocks user must enter the exact device name from the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
 
 <p align="center">[[/images/a0310-wiggle-myBlock.png|wiggle servo - myBlock]]<p>
 
@@ -237,7 +236,7 @@ CONs of hard-coding:
 
 > Note: As a programmer, you will constantly face choices like this, with pros and cons.  This is part of **User Interface** (UI) design, a key professional skill and career path.
 
-A longer, fully commented version of this Java program is provided here xxx.   It illustrates using 5 of the 6 classes provided by BlocksOpModeCompanion.  This example, or the short version above, could be used in an OpMode like this:
+A longer, fully commented version of this Java program is provided [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v02.java).   It illustrates using 5 of the 6 classes provided by BlocksOpModeCompanion, including telemetry and the gamepads.  This longer example, or the short version above, could be used in an OpMode like this:
 
 <p align="center">[[/images/a0320-wiggle-OpMode.png|wiggle servo - OpMode]]<p>
 
