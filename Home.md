@@ -201,7 +201,25 @@ Here are more notes about **parameter types**:
 
 Here's a very simple example to illustrate how a myBlock can access the robot hardware.  The Blocks user can enter the servo's name as a **parameter** of the myBlock.  
 
-<p align="center">[[/images/a0300-wiggle-OBJ-short.png|wiggle servo - Java code]]<p>
+<p align="center">[[/images/a0300-wiggle-OBJ-short.png|wiggle servo - Java code]]
+<br><i><b>Copy or download this code [here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v08_testing_standalone.java)</b></i>
+
+Lines 10-11 must be entered in OBJ as a **single line**, split here for display only.
+
+Line 16 shows this method has 3 inputs and no outputs (keyword **void**).
+
+Line 18 shows how to access **hardwareMap**, the configured devices list provided from BlocksOpModeCompanion.  That single line of Java does this:
+- declare (or **instantiate**) a new **object** called myServo, of type (class) Servo
+- **get** the properties (methods and variables) of the named servo from hardwareMap
+- assign those properties to the new object myServo
+
+Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  The loop makes the specified servo move back and forth, using the specified duration and number of cycles.
+
+Lines 21 and 23 show the object myServo using a method ```setPosition()``` from the Servo class.
+
+Lines 22 and 24 show the object linearOpMode using a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
+
+More extensive commenting is found in the longer example mentioned below.
 
 The Blocks user must enter the exact device name as it appears in the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
 
@@ -217,7 +235,7 @@ CONs of hard-coding:
 - you need to know the exact servo name in advance
 - if the name ever changes, your myBlock cannot find the servo
 
-> Note: As a programmer, you will constantly face choices like this, with pros and cons.  This is part of **User Interface** (UI) design, now a key professional skill and career path.
+> Note: As a programmer, you will constantly face choices like this, with pros and cons.  This is part of **User Interface** (UI) design, a key professional skill and career path.
 
 A longer, fully commented version of this Java program is provided here xxx.   It illustrates using 5 of the 6 classes provided by BlocksOpModeCompanion.  This example, or the short version above, could be used in an OpMode like this:
 
