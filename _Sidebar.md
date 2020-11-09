@@ -3,7 +3,7 @@
 
 ### [FTC myBlocks](https://github.com/WestsideRobotics/FTCmyBlocks/wiki)
 * [Introduction](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks)
-     * [Create myGreeting](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#simple-example-create-mygreeting)
+     * [Create myGreeting](Home#simple-example-create-mygreeting)
      * [Run myGreeting](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#simple-example-run-mygreeting)
      * [Annotation Details](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#annotation-details)
      * [Editing a myBlock](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#editing-a-myblock)
