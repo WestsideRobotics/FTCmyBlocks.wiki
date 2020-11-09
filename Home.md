@@ -248,9 +248,25 @@ The final ```.sleep``` Block allows any telemetry to remain visible on the DS sc
 
 # Driving Example
 
-<p align="center">[[/images/0020-inchesToCounts.png|Inches to Counts]]<p>
+Here is the Java code (method only) for converting an **inches of driving** target into an **encoder counts** target.  The conversion depends on the drive motors' counts-per-rotation (CPR), and the diameter of the drive wheels.  This example assumes 1:1 gear ratio between the motor and wheel.
 
-<p align="center">[[/images/0022-inchesToCounts-setPosition.png|Inches to Counts - setPosition]]<p>
+<p align="center">[[/images/a0400-inchesToCounts-Java.png|Inches to Counts - Java]]<p>
+
+This method takes three inputs from the Blocks user, and **returns** one output (of type ```int``` or integer) to the regular Block that **calls** the myBlock.
+
+> <i>Programming tip: notice the calculation uses the variable or **constant** named PI, from the class Math.  This holds the fixed numeric value 3.14159....  The import statement for the Math class is generated automatically by OnBotJava (or Android Studio).</i>
+
+Here is an example of typical usage.
+
+<p align="center">[[/images/a0410-inchesToCounts-Blocks.png|Inches to Counts - Blocks]]<p>
+
+> <i>Programming tip: notice the ```(int)``` operator at the ```return``` command.  This converts or **casts** the countsToDrive variable of type ```double``` to type ```int```, to be compatible with the required **return type**.  Learn more about **type casting** 
+[here](https://www.w3schools.com/java/java_type_casting.asp) or [here](https://www.geeksforgeeks.org/type-conversion-java-examples/).</i>
+
+As programmer, you could modify this example in many ways, such as:
+- handle a **gear ratio** between the drive motors and wheels
+- the second and third parameters could be **'hard-coded'** into the myBlock, if they will never change
+- those 2 variables could be initialized in a **non-myBlock method** and used by multiple myBlock methods in that same Java class
 
 # Timer Example
 
