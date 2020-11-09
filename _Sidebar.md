@@ -11,6 +11,7 @@
      * [Controlling Hardware](#hardware-example-control-a-servo)
      * [Driving Example](#driving-example)
      * [Timer Example](#timer-example)
+     * [Non-myBlock Methods](#example-non-myblock-methods)
      * [File Access](#example-read-write-file-access)
      * [Summary](#summary)
      * [Ideas](#ideas-for-other-useful-myblocks)
