@@ -42,6 +42,13 @@ There are at least <u>3 ways</u> to access these special types.
 <p align="center">[[/images/0070-smallBlock.png|small Block]]<p>
 
 ***
+# Timer Example
+
+<p align="center">[[/images/0080-stopwatchB-loop.png|stopwatch B - loop]]<p>
+
+it's usually better to use [timers](https://github.com/WestsideRobotics/FTC-Timers/wiki).
+
+
 
 # Example #3: saySomething
 
