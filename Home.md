@@ -270,9 +270,46 @@ As programmer, you could modify this example in many ways, such as:
 
 # Timer Example
 
-<p align="center">[[/images/0080-stopwatchB-loop.png|stopwatch B - loop]]<p>
+FTC **timers** offer much more capability than the familiar ```.sleep``` Block.  Java programmers can learn about timers from [this Blocks tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki); you can easily apply its lessons to Java programs.
 
-it's usually better to use [timers](https://github.com/WestsideRobotics/FTC-Timers/wiki).
+When creating myBlocks, be careful when converting or 'packaging' a section of existing Java code into a myBlock method.  As a programmer, you must consider where your myBlock might be placed in the OpMode.  For example, if the myBlock is placed inside a **repeat while loop**, all its commands will be repeated many times -- this may or may not be what you intended.  Use the annotation **comment** to tell the Blocks user how your myBlock should be run, including looping (or not).
+
+A particular caution with timers: creating or **instantiating** a new FTC timer also starts or **resets** that timer.  If a timer is created inside a myBlock that's used in a Blocks **repeat loop**, that timer will constantly reset and never advance to the intended time limit.
+
+The following example separates the **create timer** task from the **reset timer** task.
+
+<p align="center">[[/images/a0440-Timer-Java.png|Timer - Java]]<p>
+
+Line 15: this single line of Java does all this:
+- declare (or **instantiate**) an **object** called myStopwatch, of type (class) ElapsedTime
+- the object is **private**, can be used only in this class SampleMyBlocks
+- the object is **static**, can be used in static methods such as myBlocks
+- call the **constructor** method ElapsedTime() to create a **new** object with the class methods and variables
+- assign those methods and variables to the object myStopwatch
+
+Lines 18-19 must be entered in OBJ as a **single line**, split here for display only.
+
+Line 23: this method has **no inputs** (empty parentheses) and **no outputs** (keyword **void**).  This is why the annotation @ExportToBlocks was missing the **parameterLabels** field.
+
+In Line 25 the data is displayed using a **formatting code**, indicated by the percent sign.  The **.2f** will display a numeric value with 2 digits to the right of the decimal point.
+
+Also on Line 25, the object myStopwatch uses a method ```time()``` to retrieve that timer's current value in seconds.
+
+Line 29: the double-strokes operator **||** means "OR".  Other operators include **&&** ("AND"), **==** ("EQUALS"), and **!=** ("NOT EQUAL TO").
+
+Line 30: the object myStopwatch uses a method ```reset()``` to start the timer again from zero.
+
+So, what was the danger?  A programmer might naturally place Line 15 **inside** the method, perhaps at Line 24.  But that would reset the timer at every cycle of the **repeat while** loop.  The stopwatch would always show **zero**.
+
+Or, a programmer might use Line 15 to **replace** Line 30, since they "do the same thing".  But the object **myStopwatch** is needed at Line 25 also, for telemetry. Moving the telemetry to be **after** Line 30 does not help.  If the operator has not yet pressed gamepad button X, the object does not exist and the program will crash.
+
+When you clicked "Build Everything" in OnBotJava, all of the code in your SampleMyBlocks class was processed.  That included creating the object myStopwatch, which became available for any method in that class.  It was not necessary to declare it inside the myBlock method.  In this case, it **needed** to be outside the method.
+
+Here's the myBlock in a repeat loop, with its **comment** and **tooltip**:
+
+<p align="center">[[/images/a0450-Timer-Blocks.png|Timer - Blocks]]<p>
+
+Again, the comment field is the only way to communicate with future users of your myBlock.  They cannot see your Java code or its Java comments.  Keep your myBlocks interface simple, and the instructions clear.
 
 # Example: non-myBlock methods
 
