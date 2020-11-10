@@ -311,6 +311,8 @@ Here's the myBlock in a repeat loop, with its **comment** and **tooltip**:
 
 Again, the comment field is the only way to communicate with future users of your myBlock.  They cannot see your Java code or its Java comments.  Keep your myBlocks interface simple, and the instructions clear.
 
+> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  OnBotJava helps by suggesting some commands as you type, and entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v03.java).  The linked copy includes more Java comments, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
+
 # Example: non-myBlock methods
 
 Reminder, one or more standalone (void) myBlocks can **call a non-myBlock method** in the same class.  Consider this if you have multiple myBlocks that perform a shared internal process.  This is a good programming practice in general, not specifically related to myBlocks.
