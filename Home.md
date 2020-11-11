@@ -272,7 +272,7 @@ As programmer, you could modify this example in many ways, such as:
 
 FTC **timers** offer much more capability than the familiar ```.sleep``` Block.  Java programmers can learn about timers from [this Blocks tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki); you can easily apply its lessons to Java programs.
 
-When creating myBlocks, be careful when converting or 'packaging' a section of existing Java code into a myBlock method.  As a programmer, you must consider where your myBlock might be placed in the OpMode.  For example, if the myBlock is placed inside a **repeat while loop**, all its commands will be repeated many times -- this may or may not be what you intended.  Use the annotation **comment** to tell the Blocks user how your myBlock should be run, including looping (or not).
+When creating myBlocks, be careful when converting or 'packaging' a section of existing Java code into a myBlock method.  As a programmer, you must consider **where** your myBlock might be placed in the OpMode.  For example, if the myBlock is placed inside a **repeat while loop**, all its commands will be repeated many times -- this may or may not be what you intended.  Use the annotation **comment** to tell the Blocks user how your myBlock should be run, including looping (or not).
 
 A particular caution with timers: creating or **instantiating** a new FTC timer also starts or **resets** that timer.  If a timer is created inside a myBlock that's used in a Blocks **repeat loop**, that timer will constantly reset and never advance to the intended time limit.
 
@@ -334,7 +334,7 @@ Line 36 shows the shared method that is **not** a myBlock.  Simply omit the anno
 
 Lines 18 and 31 call the shared method.  The method calls provide 3 parameters, which do not have the same **names** as the input parameters of the 'utility' method -- but their types should match.
 
-At line 40, **(int)** converts, or **casts** a decimal number to integer type.  This is called **type casting**.  Programmers must pay close attention to compatible data types.  For example, a DC motor ```set .TargetPosition``` Block should be given an encoder value as a simple integer, not a decimal number.
+At line 40, **(int)** converts, or **casts**, a decimal number to integer type.  This is called **type casting**.  Programmers must pay close attention to compatible data types.  For example, a DC motor ```set .TargetPosition``` Block should be given an encoder value as a simple integer, not a decimal number.
 
 At line 16 and others, the keyword ```final``` indicates a Java **constant**: a variable that cannot change value.  Java constants are traditionally ALL CAPS.  Can you find the Math constant in this program?
 
