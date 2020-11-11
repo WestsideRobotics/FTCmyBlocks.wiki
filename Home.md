@@ -315,13 +315,31 @@ Again, the comment field is the only way to communicate with future users of you
 
 # Example: non-myBlock methods
 
-Reminder, one or more standalone (void) myBlocks can **call a non-myBlock method** in the same class.  Consider this if you have multiple myBlocks that perform a shared internal process.  This is a good programming practice in general, not specifically related to myBlocks.
+Your Java class may also contain methods that are not myBlocks.  Consider this if you have multiple myBlocks that perform a shared internal process or calculation.  This is a good programming practice in general, not specifically related to myBlocks.
 
-Here's an [example](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_v08_testing_standalone.java).
+To illustrate, consider the Driving Example above.  Imagine you want to create myBlocks to support **two** different robots.
+- Robot A has **4-inch** drive wheels with AndyMark **NeveRest 40** motors.
+- Robot B has **3-inch** drive wheels with NeveRest **Orbital 20** motors.
+- You want the myBlocks to be **very simple** for your Blocks programming teammates.
 
-ALSO TRUE FOR A MYBLOCK THAT RETURNS A VALUE?
+Your solution:
+- One MyBlock per robot.
+- Each Blocks user needs to specify only the distance to drive, in inches.
+- Each myBlock uses the appropriate wheel size and motor encoder CPR.
+- The myBlocks share a 'utility' method to convert distance to encoder counts.
 
-***
+<p align="center">[[/images/a0500-non-myBlock-method-Java.png|non-myBlock method - Java]]<p>
+
+Line 36 shows the shared method that is **not** a myBlock.  Simply omit the annotation @ExportToBlocks.  The keyword ```private``` means the method can be called only from inside the same class.  Use this whenever possible.
+
+Lines 18 and 31 call the shared method.  The method calls provide 3 parameters, which do not have the same **names** as the input parameters of the 'utility' method -- but their types should match.
+
+At line 40, **(int)** converts, or **casts** a decimal number to integer type.  This is called **type casting**.  Programmers must pay close attention to compatible data types.  For example, a DC motor ```set .TargetPosition``` Block should be given an encoder value as a simple integer, not a decimal number.
+
+At line 16 and others, the keyword ```final``` indicates a Java **constant**: a variable that cannot change value.  Java constants are traditionally ALL CAPS.  Can you find the Math constant in this program?
+
+> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  It's good practice!  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v04.java).  The linked copy includes a proper/full amount of Java commenting, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
+
 
 # Example: Read/Write File Access
 
