@@ -408,6 +408,29 @@ Here are some tips for efficiency, from the developer Liz Looney:
 
 .
 
+<p align="right">
+[Return to Top](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks)
+<p>
+
+<p align="right">
+#introduction-to-myblocks
+<p>
+
+<p align="right">
+[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]
+<p>
+
+
 <i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
 
 .
+<!-- 
+The following pages are incomplete and omitted from this tutorial.
+The links are commented out of the Wiki Sidebar, which (as a separate issue) does not provide clean links back to specific pages in the main tutorial.
+
+* [Advanced: Manual Classes](https://github.com/WestsideRobotics/FTCmyBlocks/wiki/Manual-Classes)
+* [Advanced: Navigation Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki/Navigation-Example)
+-->
+
+
+
