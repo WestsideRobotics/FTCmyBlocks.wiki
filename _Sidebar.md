@@ -12,7 +12,7 @@
      * [Driving Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#driving-example)
      * [Timer Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#timer-example)
      * [Non-myBlock Methods](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#example-non-myblock-methods)
-     * [File Access Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#example-read-write-file-access)
+     * [File Access Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#example-read/write-file-access)
      * [Ideas for Other myBlocks](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#ideas-for-other-myblocks)
      * [Summary](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#summary-benefits-of-myblocks)
 
