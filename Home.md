@@ -347,63 +347,67 @@ Here are the Robot A and Robot B myBlocks, each with its **comment** balloon and
 
 # Example: Read/Write File Access
 
-The current version of regular Blocks does not provide **read/write access to an external file**, other than writing entries to the Log file.  File access has been a useful capability available only to Java programmers.  Now it can be done with myBlocks.
+The current version of regular FTC Blocks (FTC apps 6.1) does not provide **read/write access to an external file**, other than automatic Log or Match Log file entries.  File access is a useful capability, available so far to Java programmers only.  Now it can be done with myBlocks!
 
-This myBlock **writes** a numeric value to a specified filename.
-<p align="center">[[/images/0300-writeToFile_v02.png|writeToFile v02]]<p>
+Here's an example pair of myBlocks.  One myBlock **writes** a numeric value to a specified filename, and a companion myBlock can later **read** that value from the same file.
 
-This companion myBlock can later **read** that value from the same file.
-<p align="center">[[/images/0310-readFromFile_v02.png|readFromFile v02]]<p>
+<p align="center">[[/images/a0550-file-access-Blocks.png|write and read from file]]<p>
 
-These simple examples ([Java code here](https://github.com/WestsideRobotics/FTC-myBlocks/blob/master/MyBlocks_fileAccess_v02_OBJ.java)) support only a single value per filename.  Better versions would allow multiple values and data types.
+The file is stored on the Control Hub or RC phone, in the FIRST/settings folder.  It exists separately, apart from the FTC apps and OpModes.
 
-The file and its data exist apart from the FTC apps and OpModes.  Write and read actions can happen in **different OpModes**, allowing various scenarios:
+Write and read actions can happen in the same OpMode or **different OpModes**, allowing various scenarios:
 
-- Autonomous passes information to TeleOp.
+- Autonomous passes information to TeleOp.  For example, what was the latest value of a sensor or encoder?
 
 - A special **set-up OpMode** allows gamepad input to choose an autonomous strategy and adjust key parameters.  The robot could then be idle for a long time, even turned off.  When the match begins, the Autonomous OpMode would read those settings and implement the chosen/adjusted actions.
 
  - A **dedicated log file** reports key sensor data in a custom format, with optional time-stamps.  For program development and debugging, this could be more efficient than working with the large standard logs or Match Logs.
 
-# Summary
+The Java code for this example is available [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v05.java), with **extensive comments** that explain some unfamiliar Java commands.  The code can be copied and pasted directly into OnBotJava or Android Studio.
 
-In general, myBlocks now provide access to the full range of Java commands in the FTC **Software Development Kit (SDK)**.  The FTC **Javadoc** reference documentation is available [here](https://first-tech-challenge.github.io/FtcRobotController/).
+> <i>Programming tip: Instead of memorizing every possible Java command, programmers often study and modify existing code for a similar task.  Unfamiliar commands are explored with an internet search, or at the [FTC Javadoc reference](https://first-tech-challenge.github.io/FtcRobotController/), or at the official [Oracle Javadoc](https://docs.oracle.com/javase/7/docs/api/).</i>
 
-# Program-wide Benefits
+This simple example supports only a single numeric value per filename.  Better versions would allow multiple values and data types -- a good programming challenge!
 
-1. The myBlocks shown here were created with OnBotJava, which runs on the RC phone or Control Hub.  Many FTC teams do not have easy access to Android Studio, for reasons including school computers that prevent software installation.
 
-2. By developing and sharing myBlocks, experienced FTC teams could help new teams in a more direct way, beyond simply posting a link to their Java library.  The FTC community might ultimately benefit from a curated repository for tested, well documented myBlocks.  Perhaps the "Blocks Store"?
+# Ideas for Other myBlocks
+
+There's no limit to what you can accomplish.  For practice, start by programming myBlocks for tasks that an existing group of Blocks can do.  Later, add functions that are **not available** with regular Blocks.  Here are some examples of both:
+
+- Set one or more program variables **from the gamepad**.  This can be done with regular Blocks, but a good User Interface (UI) requires multiple long and complex Functions.
+
+- Create driving actions with **multiple sensor controls**.  For example, gyro-based steering towards a distance goal (ultrasonic or vision target).  Or Run_To_Position while following a line.  A myBlock can provide Blocks users with controls previously considered too complex.
+
+- Provide access to **third-party libraries** such as FTCLib, Road Runner, EasyOpenCV, OpenFTC and many others.
+
+- One of the above examples controls a servo specified by the user.  This could lead to a **family of separate myBlocks** to interact with 1 device, 2 devices, etc.  Or a generic single myBlock could interact with, say, up to 4 DC motors.  The Java method would process only those DC motors with a filled-in parameter name.
+
+- Control the **LED flashlight** on the RC phone?
+
+- Could **telemetry.speak** have a myBlock equivalent of the Boolean ```AndroidTextToSpeech.isSpeaking()```?
+
+> <i>Do you have more ideas?  Do you have a good example to share?  Send to westsiderobotics@verizon.net.</i>
+
+Here are some tips for efficiency, from the developer Liz Looney:
+
+- Limit the number of method calls. Calling a single myBlock that does 5 tasks uses less overhead than calling 5 myBlocks that each do one task.
+
+- Limit the number of parameters. If your myBlock needs certain information that won't change during the OpMode, use an **initialize method** that's called once at the start of the OpMode. The initialize method stores that information, to avoid repeatedly passing the same parameter each time the myBlock is called.
+
+# Summary: Benefits of myBlocks
+
+1. MyBlocks now provide access to the full range of Java commands in the FTC Software Development Kit (SDK).  Blocks programming can now perform tasks **previously unavailable** to Blocks-only teams.
+
+2. MyBlocks can neatly package previously **long or complex Functions** in FTC Blocks.
+
+3. MyBlocks programming allows some team members to begin learning and using Java, contributing valuable new features.  The other team members can continue learning and working in Blocks, producing the team's official code.  Nobody is held back, or left behind.
+
+4. MyBlocks can be created with **OnBotJava**, which runs on the RC phone or Control Hub.  Building and testing are very fast.  Many FTC teams do not have easy access to Android Studio, for reasons including school computers that prevent software installation.
+
+5. By developing and sharing myBlocks, experienced FTC teams could **help new teams** in a more direct way, beyond simply posting a link to their Java library.  The FTC community might ultimately benefit from a curated repository for tested, well documented myBlocks.  Perhaps the "Blocks Store"?
 
 .
 
 <i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
 
-===================
-
-# Ideas for other useful myBlocks
-
-1. Set one or more program variables from the gamepad.  This can be done with regular Blocks, but a good user interface would require multiple long and complex Functions.
-
-2. Driving actions with multiple sensor controls.  For example, gyro-based steering towards a distance goal (ultrasonic or vision target).  Or Run_To_Position while following a line.  A myBlock can provide Blocks users with controls previously considered too complex.
-
-3. Providing access to third-party libraries such as FTCLib, Road Runner, EasyOpenCV, OpenFTC and many others.
-
-4. Control the LED flashlight on the RC phone.
-
-5. Could telemetry.speak have a myBlock equivalent of ```AndroidTextToSpeech.isSpeaking()```?
-
-6. One of the above examples controls a servo specified by the user.  This could lead to a family of separate myBlocks to interact with 1 device, 2 devices, etc.  Or a generic single myBlock could interact with, say, up to 4 DC motors.  The Java method would process only those DC motors with a filled-in parameter name.
-
-Suggestion: start by programming myBlocks that do what an existing Block can do.  Later, add functions that were not available with regular Blocks.
-
-# Advanced: tips for efficiency
-
-1. Limit the number of method calls. Calling a single myBlock that does 5 tasks uses less overhead than calling 5 myBlocks that each do one task.
-
-2. Limit the number of parameters. If your myBlock needs certain information that won't change during the OpMode, use an **initialize method** that's called once at the start of the OpMode. The initialize method stores that information, to avoid repeatedly passing the same parameter each time the myBlock is called.
-
-
-
-<i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
-> 
+.
