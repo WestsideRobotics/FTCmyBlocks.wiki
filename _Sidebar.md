@@ -16,8 +16,8 @@
      * [Ideas for Other myBlocks](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#ideas-for-other-myblocks)
      * [Summary](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#summary-benefits-of-myblocks)
 
-* [Advanced: Manual Classes](https://github.com/WestsideRobotics/FTCmyBlocks/wiki/Manual-Classes)
-* [Advanced: Navigation Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki/Navigation-Example)
+<!-- * [Advanced: Manual Classes](https://github.com/WestsideRobotics/FTCmyBlocks/wiki/Manual-Classes) -->
+<!-- * [Advanced: Navigation Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki/Navigation-Example) -->
 
 <br>
 
