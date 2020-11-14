@@ -6,7 +6,7 @@ This tutorial shows how to make **custom FTC Blocks**, to be used in regular Blo
 <p align="center">[[/images/a0100-introSample.png|sample myBlock, return void]]
 <br><i><b>sample myBlock: operate a servo, no value returned</b></i><p>
 
-A myBlock can add advanced capability previously available only to teams using all-Java code.  Or, a single myBlock can serve as a 'super-Function', containing robot instructions that previously needed many regular Blocks.  Now your team's Blocks code can be more powerful, and simpler!
+A myBlock can add **advanced capability** previously available only to teams using all-Java code.  Or, a single myBlock can serve as a **'super-Function'**, containing robot instructions that previously needed many regular Blocks.  Now your team's Blocks code can be more powerful, and simpler!
 
 <p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
 <br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
@@ -27,7 +27,7 @@ Start with a simple myBlock that creates a greeting "Hello World" (of course!).
 
 Open a Chrome browser connected via Wi-Fi to a Robot Controller (RC) phone or Control Hub.  Go to the address **http://192.168.49.1:8080** (RC) or **http://192.168.43.1:8080** (CH), and click the **OnBotJava** tab.
 
-> <i>Note: a computer can usually connect to only <u>one</u> Wi-Fi network at a time.  To follow this tutorial while programming, first allow this single web page to load completely, then connect to the RC phone or Control Hub.  If you need internet <u>and</u> FTC programming together, connect an Ethernet cable to an internet router.</i>
+> <i>Note: a computer can usually connect to only <u>one</u> Wi-Fi network at a time.  To follow this tutorial while programming, first allow this single web page to load completely, then connect to the RC phone or Control Hub.  If you need internet <u>and</u> FTC programming together, connect an Ethernet cable to an internet router. Some computers can do this with an added USB Wi-Fi dongle.</i>
 
 Click the large **plus-sign icon** to open a new file; call it **SampleMyBlocks.java**.  Use the default 'teamcode' folder location.  Don't choose a Sample OpMode, and use the default setting 'Not an OpMode'.  Click OK.
 
@@ -43,7 +43,7 @@ The two forward-slash marks **//** indicate a **comment line**, all ignored by t
 
 > <i>Programming note: A **class** describes **methods** (actions) and **variables** (properties) that can be used by **objects** (examples or **instances** of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and variables 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.</i>
 
-After the class name, type ```extends BlocksOpModeCompanion```.  This declares your new class as a **subclass** or **child** of a higher **superclass** or **parent**, allowing it to build custom Blocks.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
+After the class name, type ```extends BlocksOpModeCompanion```.  This declares your new class as a **subclass** or **child** of a higher **superclass** or **parent**.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
 
 <p align="center">[[/images/a0140-Hello-OBJ-extends-circle.png|extend class]]<p>
 
@@ -123,7 +123,7 @@ In the **```key```** socket, type **A greeting for you**.  At the **```text```**
 
 > <i>For extra fun: try the **Telemetry.speak** Block, followed by a 1500 millisecond **```.sleep```** Block.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).</i>
 
-This tutorial has two more sections with myBlocks guidelines, followed by **many examples** for you to re-type in OnBotJava and test in Blocks.  Enjoy!
+This tutorial has three more sections with myBlocks guidelines, followed by **five examples** for you to re-type in OnBotJava and test in Blocks.  Enjoy!
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
@@ -162,6 +162,34 @@ Again, the annotation ```@ExportToBlocks``` **must** appear immediately before e
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
+# More about Parameter Types
+
+Do not type or run the following myBlock example.  Its dummy inputs simply illustrate various **parameter types**.  This myBlock does correctly read the robot battery voltage, but FTC Blocks now offers a regular **VoltageSensor** command in the **Sensors** menu.
+
+<p align="center">[[/images/a0280-batteryVoltage.png|battery voltage]]<p>
+
+Notice that the Java **parameters** ```uno```, ```parola``` and ```verita``` have **myBlock labels** ```One```, ```Word``` and ```Truth```.  They are allowed to be different.
+
+The **comment** field explains this myBlock to the Blocks user, who can edit or delete the comment.  Its Java text appears 'rolled over' only for display here; it must be entered as a single line of text.
+
+A myBlock **tooltip** should be brief.
+
+Each socket shows a default value of its parameter type, with a corresponding tooltip.  As shown in the method signature, parameter ```uno``` is Java type ```double``` (a number), ```parola``` is type ```String``` (text), and ```verita``` is type ```boolean``` (true or false).
+
+Again, the four tooltips don't all appear at the same time; each appears with a mouseover.
+
+> <i>Programming tip: unlike primitive types, Strings must be compared with ```Object.equals()``` rather than ```==```.  That's because a **text** parameter is actually an object or instance of the String class, which has its own methods equivalent to basic Java operators like ```==```, ```>```, ```<```, etc.</i>
+
+> <i>Programming tip: In this example, the variable ```batteryVoltage``` is declared and initialized **outside** the method, and thus could be used by other methods in this class.</i>
+
+Some final notes about **parameter types**:
+- If your myBlock method uses a parameter declared as type ```boolean``` or ```java.lang.Boolean```, the myBlock's input socket will accept any Block that returns (supplies) a Boolean value.
+- For method parameters declared as ```float```, ```java.lang.Float```, ```double```, or ```java.lang.Double```, the myBlock will accept any input Block that returns a number.
+- For method parameters declared as ```byte```, ```java.lang.Byte```, ```short```, ```java.lang.Short```, ```int```, ```java.lang.Integer```, ```long```, or ```java.lang.Long```, the myBlock will accept any input Block that returns a number and will round that value to the nearest whole number.
+- If your myBlock method uses a parameter with only **one text character**, you may use (instead of type ```String```) type ```char``` or ```java.lang.Character```.  In that case, the myBlock's input socket will accept any Block that returns text and will use **only the first character** in the text string.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
+
 # Editing a myBlock
 
 If you edit and re-Build a myBlock's Java code, you might need to **replace** that myBlock in the Blocks OpMode.  It depends on whether you change the myBlock's visible or external features: annotation fields, input parameters or returned outputs.
@@ -185,35 +213,7 @@ This tutorial has covered these basic requirements so far:
 - method must be **public** and **static** (must not be <i>abstract</i>)
 - replace myBlocks after external edits
 
-The rest of this tutorial gives examples that you can re-type in OnBotJava and test in Blocks.  Try making changes and adding features!
-
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
-
-# Annotation Example: parameter types
-
-Do not type or run the following myBlock example.  Its dummy inputs simply illustrate various **parameter types**.  This myBlock does correctly read the robot battery voltage, but FTC Blocks now offers a regular **VoltageSensor** command in the **Sensors** menu.
-
-<p align="center">[[/images/a0280-batteryVoltage.png|battery voltage]]<p>
-
-Notice that the Java **parameters** ```uno```, ```parola``` and ```verita``` have **myBlock labels** ```One```, ```Word``` and ```Truth```.  They are allowed to be different.
-
-The **comment** field explains this myBlock to the Blocks user, who can edit or delete the comment.  Its Java text appears 'rolled over' only for display here; it must be entered as a single line of text.
-
-A myBlock **tooltip** should be brief.
-
-Each socket shows a default value of its parameter type, with a corresponding tooltip.  As shown in the method signature, parameter ```uno``` is Java type ```double``` (a number), ```parola``` is type ```String``` (text), and ```verita``` is type ```boolean``` (true or false).
-
-Again, the four tooltips don't all appear at the same time; each appears with a mouseover.
-
-> <i>Programming tip: unlike primitive types, Strings must be compared with ```Object.equals()``` rather than ```==```.  That's because a **text** parameter is actually an object or instance of the String class, which has its own methods equivalent to basic Java operators like ```==```, ```>```, ```<```, etc.</i>
-
-> <i>Programming tip: In this example, the variable ```batteryVoltage``` is declared and initialized **outside** the method, and thus could be used by other methods in this class.</i>
-
-Here are more notes about **parameter types**:
-- If your myBlock method uses a parameter declared as type ```boolean``` or ```java.lang.Boolean```, the myBlock's input socket will accept any Block that returns (supplies) a Boolean value.
-- For method parameters declared as ```float```, ```java.lang.Float```, ```double```, or ```java.lang.Double```, the myBlock will accept any input Block that returns a number.
-- For method parameters declared as ```byte```, ```java.lang.Byte```, ```short```, ```java.lang.Short```, ```int```, ```java.lang.Integer```, ```long```, or ```java.lang.Long```, the myBlock will accept any input Block that returns a number and will round that value to the nearest whole number.
-- If your myBlock method uses a parameter with only **one text character**, you may use (instead of type ```String```) type ```char``` or ```java.lang.Character```.  In that case, the myBlock's input socket will accept any Block that returns text and will use **only the first character** in the text string.
+The rest of this tutorial gives **examples** that you can **re-type in OnBotJava** and **test in Blocks**.  Try making changes and adding features!
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
@@ -223,7 +223,7 @@ Here's a very simple example to illustrate how a myBlock can access the **robot 
 
 <p align="center">[[/images/a0300-wiggle-OBJ-short.png|wiggle servo - Java code]]<p>
 
-> <i>Note: This myBlock can be manually typed, and tested.  If you require pre-typed text, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v01.java).</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  It's good practice!  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v01.java).</i>
 
 Lines 10-11 must be entered in OBJ as a **single line**, split here for display only.
 
@@ -256,7 +256,7 @@ CONs of hard-coding:
 
 > <i>Note: As a programmer, you will constantly face choices like this, with pros and cons.  This is part of **User Interface** (UI) design, a key professional skill and career path.</i>
 
-A gamepad-controlled, fully commented version of this Java program is provided [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v02.java).   It illustrates using 5 of the 6 objects provided by BlocksOpModeCompanion, including **telemetry** and the **gamepads**.  This longer example, or the short version above, could be used in an OpMode like this:
+A **different version** (gamepad-controlled, fully commented) of the above Java program is provided [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v02.java).  It illustrates using 5 of the 6 objects provided by BlocksOpModeCompanion, including **telemetry** and the **gamepads**.  This longer example, or the short version above, could be used in an OpMode like this:
 
 <p align="center">[[/images/a0320-wiggle-OpMode.png|wiggle servo - OpMode]]<p>
 
@@ -364,7 +364,7 @@ Here are the Robot A and Robot B myBlocks, each with its **comment** balloon and
 
 <p align="center">[[/images/a0510-non-myBlock-method-Blocks.png|non-myBlock method - Blocks]]<p>
 
-> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  It's good practice!  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v04.java).  The linked copy includes a proper/full amount of Java commenting, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v04.java).  The linked copy includes a proper/full amount of Java commenting, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
@@ -376,7 +376,7 @@ Here's an example pair of myBlocks.  One myBlock **writes** a numeric value to a
 
 <p align="center">[[/images/a0550-file-access-Blocks.png|write and read from file]]<p>
 
-The file is stored on the Control Hub or RC phone, in the FIRST/settings folder.  It exists separately, apart from the FTC apps and OpModes.
+The file is stored on the Control Hub or RC phone, in the FIRST/settings folder.  It exists separately from the FTC app, OpModes and other FTC files.
 
 Write and read actions can happen in the same OpMode or **different OpModes**, allowing various scenarios:
 
@@ -396,15 +396,15 @@ This simple example supports only a single numeric value per filename.  Better v
 
 # Ideas for Other myBlocks
 
-There's no limit to what you can accomplish.  For practice, start by programming myBlocks for tasks that an existing group of Blocks can do.  Later, add functions that are **not available** with regular Blocks.  Here are some examples of both:
+MyBlocks offer great potential for creativity and robot capability.  Start by programming myBlocks for tasks that an existing group of Blocks can do.  Later, add functions that are **not available** with regular Blocks.  Here are some examples of both:
 
-- Set one or more program variables **from the gamepad**.  This can be done with regular Blocks, but a good User Interface (UI) requires multiple long and complex Functions.
+- Set one or more program variables during INIT, **using the gamepad**.  This can be done with regular Blocks, but a good User Interface (UI) requires multiple long and complex Functions.
 
 - Create driving actions with **multiple sensor controls**.  For example, gyro-based steering towards a distance goal (ultrasonic or vision target).  Or Run_To_Position while following a line.  A myBlock can provide Blocks users with controls previously considered too complex.
 
 - Provide access to **third-party libraries** such as FTCLib, Road Runner, EasyOpenCV, OpenFTC and many others.
 
-- One of the above examples controls a servo specified by the user.  This could lead to a **family of separate myBlocks** to interact with 1 device, 2 devices, etc.  Or a generic single myBlock could interact with, say, up to 4 DC motors.  The Java method would process only those DC motors with a filled-in parameter name.
+- One of the above examples controls a servo specified by the Blocks user.  This could lead to a **family of separate myBlocks** to interact with 1 device, 2 devices, etc.  Or a generic single myBlock could interact with, say, up to 4 DC motors.  The Java method would process only those DC motors with a filled-in parameter name.
 
 - Control the **LED flashlight** on the RC phone?
 
