@@ -392,6 +392,16 @@ The Java code for this example is available [here](https://github.com/WestsideRo
 
 This simple example supports only a single numeric value per filename.  Better versions would allow multiple values and data types -- a good programming challenge!
 
+Be careful about placing **myBlocks inside loops**.  Expanding on the current example, your myBlock might read a larger amount of (unchanging) data from a file.  If your OpMode needs that data only once, reading the file in a loop needlessly adds cycle time and might increase the risk of a corrupt or interrupted read operation.
+
+<p align="center">[[/images/a0570-do-not-read-in-loop-Blocks.png|read in a loop only when needed]]<p>
+
+Instead, read the file once and store the relevant data in a variable or array.  Then process the variable as needed, inside the loop.
+
+<p align="center">[[/images/a0560-read-once-Blocks.png|read from file once]]<p>
+
+The same suggestion might apply to reading sensors and encoders, if the data are not changing and are needed only once.
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
 # Ideas for Other myBlocks
