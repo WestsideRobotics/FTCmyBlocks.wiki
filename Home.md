@@ -41,7 +41,7 @@ Line 1 shows the default storage folder 'teamcode', and Line 4 shows the **class
 
 The two forward-slash marks **//** indicate a **comment line**, all ignored by the Java software.  Good programmers use lots of comments, to communicate with your FTC teammates and with **your future self**!  You will not remember every little detail of your programs... and will thank yourself later for commenting heavily!
 
-> <i>Programming note: A **class** describes **methods** (actions) and **variables** (properties) that can be used by **objects** (examples or **instances** of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and variables 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.</i>
+> <i>Programming note: A **class** describes **methods** (actions) and **fields** (properties) that can be used by **objects** (examples or **instances** of the class).  A class called 'dogs' might contain methods 'run' and 'sleep', and fields 'friendliness' and 'appetite'.  Your pets Spot and Rover would be objects or instances of the 'dogs' class.</i>
 
 After the class name, type ```extends BlocksOpModeCompanion```.  This declares your new class as a **subclass** or **child** of a higher **superclass** or **parent**.  The parent class BlocksOpModeCompanion contains useful tools to be **inherited** by your new subclass.
 
@@ -69,7 +69,7 @@ Now you're ready to create the method, namely your first myBlock.  Type the foll
 
 ```java
 public static String myGreeting (String greetingRecipient)  {
-       return ("Hello " + Recipient + "!");
+       return ("Hello " + greetingRecipient + "!");
 }
 ```
 
@@ -85,7 +85,7 @@ The method contains only one line of instruction: **three text items are joined 
 
 That's it for the Java!  Click the wrench icon to **_Build Everything_** including your new class.  If there are error messages, read carefully and fix any mistakes.  When you see "Build Successful!", your new myBlock is ready to use.
 
-> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  OnBotJava helps by suggesting some commands as you type, and entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v00.java).</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java code above.  OnBotJava helps by suggesting some commands as you type, and entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v00.java).</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
@@ -223,7 +223,7 @@ Here's a very simple example to illustrate how a myBlock can access the **robot 
 
 <p align="center">[[/images/a0300-wiggle-OBJ-short.png|wiggle servo - Java code]]<p>
 
-> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  It's good practice!  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v01.java).</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java code above.  It's good practice!  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v01.java).</i>
 
 Lines 10-11 must be entered in OBJ as a **single line**, split here for display only.
 
@@ -331,7 +331,7 @@ Here's the myBlock in a repeat loop, with its **comment** and **tooltip**:
 
 Again, the comment field is the only way to communicate with future users of your myBlock.  They cannot see your Java code or its Java comments.  Keep your myBlocks interface simple, and the instructions clear.
 
-> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  OnBotJava helps by suggesting some commands as you type, and entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v03.java).  The linked copy includes more Java comments, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java code above.  OnBotJava helps by suggesting some commands as you type, and entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v03.java).  The linked copy includes more Java comments, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
@@ -364,7 +364,7 @@ Here are the Robot A and Robot B myBlocks, each with its **comment** balloon and
 
 <p align="center">[[/images/a0510-non-myBlock-method-Blocks.png|non-myBlock method - Blocks]]<p>
 
-> <i>Note: this tutorial intends for you to **manually type** the Java commands above.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v04.java).  The linked copy includes a proper/full amount of Java commenting, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java code above.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v04.java).  The linked copy includes a proper/full amount of Java commenting, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
