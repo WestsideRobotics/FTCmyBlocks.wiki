@@ -85,7 +85,7 @@ The method contains only one line of instruction: **three text items are joined 
 
 That's it for the Java!  Click the wrench icon to **_Build Everything_** including your new class.  If there are error messages, read carefully and fix any mistakes.  When you see "Build Successful!", your new myBlock is ready to use.
 
-> <i>Note: this tutorial intends for you to **manually type** the Java code above.  OnBotJava helps by suggesting some commands as you type, and entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v00.java).</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java code above.  OnBotJava helps by suggesting some code as you type, and by entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v00.java).</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
@@ -166,7 +166,7 @@ Again, the annotation ```@ExportToBlocks``` **must** appear immediately before e
 
 # More about Parameter Types
 
-Do not type or run the following myBlock example.  Its dummy inputs simply illustrate various **parameter types**.  This myBlock does correctly read the robot battery voltage, but FTC Blocks now offers a regular **VoltageSensor** command in the **Sensors** menu.
+Do not type or run the following myBlock example.  Its dummy inputs simply illustrate various **parameter types**.  This myBlock does correctly read the robot battery voltage, but FTC Blocks now offers a **VoltageSensor** Block in the **Sensors** menu.
 
 <p align="center">[[/images/a0280-batteryVoltage.png|battery voltage]]<p>
 
@@ -292,7 +292,7 @@ As programmer, you could modify this example in many ways, such as:
 
 FTC **timers** offer much more capability than the familiar ```.sleep``` Block.  Java programmers can learn about timers from [this Blocks tutorial](https://github.com/WestsideRobotics/FTC-Timers/wiki); you can easily apply its lessons to Java programs.
 
-When creating myBlocks, be careful when converting or 'packaging' a section of existing Java code into a myBlock method.  As a programmer, you must consider **where** your myBlock might be placed in the OpMode.  For example, if the myBlock is placed inside a **repeat while loop**, all its commands will be repeated many times -- this may or may not be what you intended.  Use the annotation **comment** to tell the Blocks user how your myBlock should be run, including looping (or not).
+When creating myBlocks, be careful when converting or 'packaging' a section of existing Java code into a myBlock method.  As a programmer, you must consider **where** your myBlock might be placed in the OpMode.  For example, if the myBlock is placed inside a **repeat while loop**, the Java method will be called many times -- this may or may not be what you intended.  Use the annotation **comment** to tell the Blocks user how your myBlock should be run, including looping (or not).
 
 A particular caution with timers: creating or **instantiating** a new FTC timer also starts or **resets** that timer.  If a timer is created inside a myBlock that's used in a Blocks **repeat loop**, that timer will constantly reset and never advance to the intended time limit.
 
@@ -331,7 +331,7 @@ Here's the myBlock in a repeat loop, with its **comment** and **tooltip**:
 
 Again, the comment field is the only way to communicate with future users of your myBlock.  They cannot see your Java code or its Java comments.  Keep your myBlocks interface simple, and the instructions clear.
 
-> <i>Note: this tutorial intends for you to **manually type** the Java code above.  OnBotJava helps by suggesting some commands as you type, and entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v03.java).  The linked copy includes more Java comments, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java code above.  OnBotJava helps by suggesting some code as you type, and by entering import statements when classes are used.  Android Studio helps even more.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v03.java).  The linked copy includes more Java comments, omitted above to focus on the Java code.  Also not shown are the package and import statements.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
@@ -386,7 +386,7 @@ Write and read actions can happen in the same OpMode or **different OpModes**, a
 
  - A **dedicated log file** reports key sensor data in a custom format, with optional time-stamps.  For program development and debugging, this could be more efficient than working with the large standard logs or Match Logs.
 
-The Java code for this example is available [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v05.java), with **extensive comments** that explain some unfamiliar Java commands.  The code can be copied and pasted directly into OnBotJava or Android Studio.
+The Java code for this example is available [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v05.java), with **extensive comments** that explain some unfamiliar Java expressions.  The code can be copied and pasted directly into OnBotJava or Android Studio.
 
 > <i>Programming tip: Instead of memorizing every possible Java command, programmers often study and modify existing code for a similar task.  Unfamiliar commands are explored with an internet search, or at the [FTC Javadoc reference](https://first-tech-challenge.github.io/FtcRobotController/), or at the official [Oracle Javadoc](https://docs.oracle.com/javase/7/docs/api/).</i>
 
@@ -432,7 +432,7 @@ Here are some tips for efficiency, from the developer Liz Looney:
 
 # Summary: Benefits of myBlocks
 
-1. MyBlocks now provide access to the full range of Java commands in the FTC Software Development Kit (SDK).  Blocks programming can now perform tasks **previously unavailable** to Blocks-only teams.
+1. MyBlocks now provide access to the full range of Java in the FTC Software Development Kit (SDK).  Blocks programming can now perform tasks **previously unavailable** to Blocks-only teams.
 
 2. MyBlocks can neatly package previously **long or complex Functions** in FTC Blocks.
 
