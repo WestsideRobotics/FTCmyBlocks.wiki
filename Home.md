@@ -309,19 +309,19 @@ Line 15: this single line of Java does all this:
 
 Lines 18-19 must be entered in OBJ as a **single line**, split here for display only.
 
-Line 23: this method has **no inputs** (empty parentheses) and **no outputs** (keyword **void**).  This is why the annotation @ExportToBlocks was missing the **parameterLabels** field.
+Line 22: this method has **no inputs** (empty parentheses) and **no outputs** (keyword **void**).  This is why the annotation @ExportToBlocks was missing the **parameterLabels** field.
 
-In Line 25 the data is displayed using a **formatting code**, indicated by the percent sign.  The **.2f** will display a numeric value with 2 digits to the right of the decimal point.
+In Line 24 the data is displayed using a **formatting code**, indicated by the percent sign.  The **.2f** will display a numeric value with 2 digits to the right of the decimal point.
 
-Also on Line 25, the object myStopwatch uses a method ```time()``` to retrieve that timer's current value in seconds.
+Also on Line 24, the object myStopwatch uses a method ```time()``` to retrieve that timer's current value in seconds.
 
-Line 29: the double-strokes operator **||** means "OR".  Other operators include **&&** ("AND"), **==** ("EQUALS"), and **!=** ("NOT EQUAL TO").
+Line 28: the double-strokes operator **||** means "OR".  Other operators include **&&** ("AND"), **==** ("EQUALS"), and **!=** ("NOT EQUAL TO").
 
-Line 30: the object myStopwatch uses a method ```reset()``` to start the timer again from zero.
+Line 29: the object myStopwatch uses a method ```reset()``` to start the timer again from zero.
 
-So, what was the danger?  A programmer might naturally place Line 15 **inside** the method, perhaps at Line 24.  But that would reset the timer at every cycle of the **repeat while** loop.  The stopwatch would always show **zero**.
+So, what was the danger?  A programmer might naturally place Line 15 **inside** the method, perhaps at Line 23.  But that would reset the timer at every cycle of the **repeat while** loop.  The stopwatch would always show **zero**.
 
-Or, a programmer might use Line 15 to **replace** Line 30, since they "do the same thing".  But the object **myStopwatch** is needed at Line 25 also, for telemetry. Moving the telemetry to be **after** Line 30 does not help.  If the operator has not yet pressed gamepad button X, the object does not exist and the program will crash.
+Or, a programmer might use Line 15 to **replace** Line 29, since they "do the same thing".  But the object **myStopwatch** is needed at Line 24 also, for telemetry. Moving the telemetry to be **after** Line 29 does not help.  If the operator has not yet pressed gamepad button X, the object does not exist and the program will crash.
 
 When you clicked "Build Everything" in OnBotJava, all of the code in your SampleMyBlocks class was processed.  That included creating the object myStopwatch, which became available for any method in that class.  It was not necessary to declare it inside the myBlock method.  In this case, it **needed** to be outside the method.
 
