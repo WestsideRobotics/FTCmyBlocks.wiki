@@ -16,7 +16,7 @@ Also, myBlocks programming allows some team members to begin learning and using 
 Hats off to Google engineer [Liz Looney](https://github.com/lizlooney) for this major development!
 
 ### Notes on Java
-- This tutorial builds myBlocks with [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial), a programming tool running on the RC phone or Control Hub.  Any student already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same programming.
+- This tutorial builds myBlocks with [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial), a programming tool running on the Control Hub or Robot Controller (RC) phone.  Any student already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same programming.
 - This tutorial does <u>not</u> teach [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) or OnBotJava (OBJ), beyond the bare minimum needed for basic myBlocks.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
@@ -25,9 +25,9 @@ Hats off to Google engineer [Liz Looney](https://github.com/lizlooney) for this 
 
 Start with a simple myBlock that creates a greeting "Hello World" (of course!).
 
-Open a Chrome browser connected via Wi-Fi to a Robot Controller (RC) phone or Control Hub.  Go to the address **http://192.168.49.1:8080** (RC) or **http://192.168.43.1:8080** (CH), and click the **OnBotJava** tab.
+Open a Chrome browser connected via Wi-Fi to a Control Hub or RC phone.  Go to the address **http://192.168.43.1:8080** (CH) or **http://192.168.49.1:8080** (RC), and click the **OnBotJava** tab.
 
-> <i>Note: a computer can usually connect to only <u>one</u> Wi-Fi network at a time.  To follow this tutorial while programming, first allow this single web page to load completely, then connect to the RC phone or Control Hub.  If you need internet <u>and</u> FTC programming together, connect an Ethernet cable to an internet router. Some computers can do this with an added USB Wi-Fi dongle.</i>
+> <i>Note: a computer can usually connect to only <u>one</u> Wi-Fi network at a time.  To follow this tutorial while programming, first allow this single web page to load completely, then connect to the Control Hub or RC phone.  If you need internet <u>and</u> FTC programming together, connect an Ethernet cable to an internet router. Some computers can do this with an added USB Wi-Fi dongle.</i>
 
 Click the large **plus-sign icon** to open a new file; call it **SampleMyBlocks.java**.  Use the default 'teamcode' folder location.  Don't choose a Sample OpMode, and use the default setting 'Not an OpMode'.  Click OK.
 
@@ -115,7 +115,7 @@ In the **```key```** socket, type **A greeting for you**.  At the **```text```**
 
 <p align="center">[[/images/a0190-Hello-run-OpMode-circle.png|complete myBlock OpMode]]<p>
 
-<br>On the Driver Station or DS phone, select this OpMode called Test_myBlocks_v01, touch **INIT** and the **Start Arrow**.  Look at the Driver Station (DS) screen to see the traditional greeting for new programmers.
+<br>On a connected Driver Station or DS phone, select this OpMode called Test_myBlocks_v01, touch **INIT** and the **Start Arrow**.  Look at the Driver Station (DS) screen to see the traditional greeting for new programmers.
 
 <p align="center">[[/images/a0200-Hello-run-screenshot-circle.png|DS screenshot]]<p>
 
@@ -137,12 +137,12 @@ The required **annotation** ```@ExportToBlocks``` has optional fields, which may
 -->
 
 ### Comment
-- The **comment** text appears in a balloon when the Blocks user clicks the blue question-mark icon.  Tell the user how to use your myBlock.
-- Must be entered on a **single line**, with no line breaks.
+- The **comment** text appears in a balloon when the Blocks user clicks the blue question-mark icon.  Tell the user **how to use your myBlock**.
+- Must be entered on a **single line**, with no 'line breaks'. This requirement can be met by **joining text strings**; an example is [[below|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#hardware-example-control-a-servo]].
 - The blue icon will appear only if a custom comment is specified.  The Blocks user can add and remove the blue icon, and can edit its text in the (re-sizeable) balloon.
 
 ### Tooltip
-- A **tooltip** appears with a **mouseover**: hovering the mouse cursor over an image or icon.  Every Block has a short tooltip to indicate its purpose.
+- A **tooltip** appears with a **mouseover**: hovering the mouse cursor over an image or icon.  Every Block has a short tooltip to **indicate its purpose**.
 - Must be entered on a **single line**, with no line breaks.
 - If a custom tooltip is not specified, the default tooltip will name the method, its enclosing class, and return type.
 - Another tooltip, for the grey input socket (at right), is auto-generated based on parameter type.
@@ -172,7 +172,7 @@ Do not type or run the following myBlock example.  Its dummy inputs simply illus
 
 Notice that the Java **parameters** ```uno```, ```parola``` and ```verita``` have **myBlock labels** ```One```, ```Word``` and ```Truth```.  They are allowed to be different.
 
-The **comment** field explains this myBlock to the Blocks user, who can edit or delete the comment.  Its Java text appears 'rolled over' only for display here; it must be entered as a single line of text.
+The **comment** field explains this myBlock to the Blocks user, who can edit or delete the comment.  Only for display here, this sample text appears on multiple lines; normally it must be typed as a single line of text or as joined quotes (example [[below|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#hardware-example-control-a-servo]]).
 
 A myBlock **tooltip** should be brief.  Note: the four tooltips don't all appear at the same time; each appears with a mouseover.  One is custom, three are auto-generated based on input type.
 
@@ -225,7 +225,7 @@ Here's a very simple example to illustrate how a myBlock can access the **robot 
 
 > <i>Note: this tutorial intends for you to **manually type** the Java code above.  It's good practice!  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v01.java).</i>
 
-Lines 10-11 must be entered in OBJ as a **single line**, split here for display only.
+Lines 10-11 contain two strings of text (each in quotes), joined with a **"+"** character to form a **single text string**.  This is an alternate way to meet the requirement that a comment field must be a **single line** of text, with no 'line break'.  Shorter strings allow the text to be displayed on one screen, without sideways scrolling.
 
 Line 15: this method has 3 inputs and no outputs (keyword **void**).
 
@@ -234,11 +234,11 @@ Line 17 shows how to access **hardwareMap**, the configured devices list provide
 - **get** the properties (methods and variables) of the named servo from hardwareMap
 - assign those properties to the new object myServo
 
-Line 19 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.
+Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.  This **for loop** has the added condition ```opModeIsActive()```, to monitor and verify the opMode has not been stopped.
 
-Lines 20 and 22: the object myServo uses a method ```setPosition()``` from the Servo class.
+Lines 22 and 24: the object myServo uses a method ```setPosition()``` from the Servo class.
 
-Lines 21 and 23: the object linearOpMode uses a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
+Lines 23 and 25: the object linearOpMode uses a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
 
 The Blocks user must enter the exact device name from the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
 
