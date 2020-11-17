@@ -225,7 +225,7 @@ Here's a very simple example to illustrate how a myBlock can access the **robot 
 
 > <i>Note: this tutorial intends for you to **manually type** the Java code above.  It's good practice!  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v01.java).</i>
 
-Lines 10-11 contain two strings of text (each in quotes), joined with a **"+"** character to form a **single text string**.  This is an alternate way to meet the requirement that a comment field must be a **single line** of text, with no 'line break'.  Shorter strings allow the text to be displayed on one screen, without sideways scrolling.
+Lines 10-11 contain two strings of text (each in quotes), joined with a **"+"** character to form a **single text string**.  This is an alternate way to meet the requirement that a comment field must be a **single line** of text, with no 'line break'.  Shorter strings allow all the text to be visible on-screen, without scrolling sideways.
 
 Line 15: this method has 3 inputs and no outputs (keyword **void**).
 
@@ -234,7 +234,7 @@ Line 17 shows how to access **hardwareMap**, the configured devices list provide
 - **get** the properties (methods and variables) of the named servo from hardwareMap
 - assign those properties to the new object myServo
 
-Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.  This **for loop** has the added condition ```opModeIsActive()```, to monitor and verify the opMode has not been stopped.
+Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.  This **for loop** has the added condition ```opModeIsActive()```, to monitor and verify the OpMode has not been stopped.
 
 Lines 22 and 24: the object myServo uses a method ```setPosition()``` from the Servo class.
 
