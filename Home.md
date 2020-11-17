@@ -272,7 +272,7 @@ Here is the Java code (method only) for converting an **inches of driving** targ
 
 This method takes three inputs from the Blocks user, and **returns** one output (of type ```int``` or integer) to the regular Block that **calls** the myBlock.
 
-> <i>Programming tip: notice the calculation uses the variable or **constant** named PI, from the class Math.  This holds the fixed numeric value 3.14159....  The import statement for the Math class is generated automatically by OnBotJava (or Android Studio).</i>
+> <i>Programming tip: notice the calculation uses the variable or **constant** named PI, from the inherited class Math.  This holds the fixed numeric value 3.14159....</i>
 
 Here is an example of typical usage.
 
