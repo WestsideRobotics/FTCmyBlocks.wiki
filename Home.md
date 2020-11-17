@@ -227,18 +227,18 @@ Here's a very simple example to illustrate how a myBlock can access the **robot 
 
 Lines 10-11 must be entered in OBJ as a **single line**, split here for display only.
 
-Line 16: this method has 3 inputs and no outputs (keyword **void**).
+Line 15: this method has 3 inputs and no outputs (keyword **void**).
 
-Line 18 shows how to access **hardwareMap**, the configured devices list provided from BlocksOpModeCompanion.  That single line of Java does this:
+Line 17 shows how to access **hardwareMap**, the configured devices list provided from BlocksOpModeCompanion.  That single line of Java does this:
 - declare (or **instantiate**) a new **object** called myServo, of type (class) Servo
 - **get** the properties (methods and variables) of the named servo from hardwareMap
 - assign those properties to the new object myServo
 
-Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.
+Line 19 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.
 
-Lines 21 and 23: the object myServo uses a method ```setPosition()``` from the Servo class.
+Lines 20 and 22: the object myServo uses a method ```setPosition()``` from the Servo class.
 
-Lines 22 and 24: the object linearOpMode uses a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
+Lines 21 and 23: the object linearOpMode uses a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
 
 The Blocks user must enter the exact device name from the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
 
