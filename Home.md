@@ -364,7 +364,7 @@ Here are the Robot A and Robot B myBlocks, each with its **comment** balloon and
 
 <p align="center">[[/images/a0510-non-myBlock-method-Blocks.png|non-myBlock method - Blocks]]<p>
 
-> <i>Note: this tutorial intends for you to **manually type** the Java code above.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v04.java).  The linked copy includes a proper/full amount of Java commenting, omitted above to focus on the Java commands.  Also not shown are the package and import statements.</i>
+> <i>Note: this tutorial intends for you to **manually type** the Java code above.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v04.java).  The linked copy includes a proper/full amount of Java commenting, omitted above to focus on the Java code.  Also not shown are the package and import statements.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
