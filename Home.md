@@ -174,11 +174,9 @@ Notice that the Java **parameters** ```uno```, ```parola``` and ```verita``` hav
 
 The **comment** field explains this myBlock to the Blocks user, who can edit or delete the comment.  Its Java text appears 'rolled over' only for display here; it must be entered as a single line of text.
 
-A myBlock **tooltip** should be brief.
+A myBlock **tooltip** should be brief.  Note: the four tooltips don't all appear at the same time; each appears with a mouseover.  One is custom, three are auto-generated based on input type.
 
-Each socket shows a default value of its parameter type, with a corresponding tooltip.  As shown in the method signature, parameter ```uno``` is Java type ```double``` (a number), ```parola``` is type ```String``` (text), and ```verita``` is type ```boolean``` (true or false).
-
-Again, the four tooltips don't all appear at the same time; each appears with a mouseover.
+Each input socket shows a default value of its parameter type, with a corresponding tooltip.  As shown in the method signature, parameter ```uno``` is Java type ```double``` (a number), ```parola``` is type ```String``` (text), and ```verita``` is type ```boolean``` (true or false).
 
 > <i>Programming tip: unlike primitive types, Strings must be compared with ```Object.equals()``` rather than ```==```.  That's because a **text** parameter is actually an object or instance of the String class, which has its own methods equivalent to basic Java operators like ```==```, ```>```, ```<```, etc.</i>
 
