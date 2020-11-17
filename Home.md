@@ -352,13 +352,13 @@ Your solution:
 
 <p align="center">[[/images/a0500-non-myBlock-method-Java.png|non-myBlock method - Java]]<p>
 
-Line 36 shows the shared method that is **not** a myBlock.  Simply omit the annotation @ExportToBlocks.  The keyword ```private``` means the method can be called only from inside the same class.  Use this whenever possible.
+Line 34 shows the shared method that is **not** a myBlock.  Simply omit the annotation @ExportToBlocks.  The keyword ```private``` means the method can be called only from inside the same class.  Use this whenever possible.
 
-Lines 18 and 31 call the shared method.  The method calls provide 3 parameters, which do not have the same **names** as the input parameters of the 'utility' method -- but their types should match.
+Lines 17 and 29 call the shared method.  The method calls provide 3 parameters, which do not have the same **names** as the input parameters of the 'utility' method -- but their types should match.
 
-At line 40, **(int)** converts, or **casts**, a decimal number to integer type.  This is called **type casting**.  Programmers must pay close attention to compatible data types.  For example, a DC motor ```set .TargetPosition``` Block should be given an encoder value as a simple integer, not a decimal number.
+At line 38, **(int)** converts, or **casts**, a decimal number to integer type.  This is called **type casting**.  Programmers must pay close attention to compatible data types.  For example, a DC motor ```set .TargetPosition``` Block should be given an encoder value as a simple integer, not a decimal number.
 
-At line 16 and others, the keyword ```final``` indicates a Java **constant**: a variable that cannot change value.  Java constants are traditionally ALL CAPS.  Can you find the Math constant in this program?
+At line 15 and others, the keyword ```final``` indicates a Java **constant**: a variable that cannot change value.  Java constants are traditionally ALL CAPS.  Can you find the Math constant in this program?
 
 Here are the Robot A and Robot B myBlocks, each with its **comment** balloon and **tooltip**.  Very simple, as you wanted!
 
