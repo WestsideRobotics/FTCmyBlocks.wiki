@@ -129,11 +129,12 @@ This tutorial has three more sections with myBlocks guidelines, followed by **fi
 
 # Annotation Details
 
-The required **annotation** ```@ExportToBlocks``` has optional fields, which may be listed in any order.  These fields allow a myBlock to have a custom comment, tooltip, and parameter labels.
+The required **annotation** ```@ExportToBlocks``` has optional fields, which may be listed in any order.  These fields allow a myBlock to have a custom **comment**, **tooltip**, and **parameter labels**.
 
 <p align="center">[[/images/a0220-BlockWithBenefits.png|annotation details]]<p>
-
+<!--
 > <i>Note: the two tooltips don't both appear at the same time; each appears with a **mouseover** (hovering the mouse cursor over an image or icon). The myBlock tooltip (at left) is custom, the socket tooltip (at right) is auto-generated based on parameter type.</i>
+-->
 
 ### Comment
 - The **comment** text appears in a balloon when the Blocks user clicks the blue question-mark icon.  Tell the user how to use your myBlock.
@@ -141,9 +142,10 @@ The required **annotation** ```@ExportToBlocks``` has optional fields, which may
 - The blue icon will appear only if a custom comment is specified.  The Blocks user can add and remove the blue icon, and can edit its text in the (re-sizeable) balloon.
 
 ### Tooltip
-- The **tooltip** text appears when the Blocks user hovers the mouse cursor over the myBlock.  Every Block has a short tooltip to suggest its purpose.
+- A **tooltip** appears with a **mouseover**: hovering the mouse cursor over an image or icon.  Every Block has a short tooltip to indicate its purpose.
 - Must be entered on a **single line**, with no line breaks.
 - If a custom tooltip is not specified, the default tooltip will name the method, its enclosing class, and return type.
+- Another tooltip, for the grey input socket (at right), is auto-generated based on parameter type.
 
 ### Parameter Labels
 - The **parameterLabels** text appears on the myBlock, each next to its grey input **socket**.
