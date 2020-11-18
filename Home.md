@@ -230,9 +230,9 @@ Lines 10-11 contain two strings of text (each in quotes), joined with a **"+"** 
 Line 15: this method has 3 inputs and no outputs (keyword **void**).
 
 Line 17 shows how to access **hardwareMap**, the configured devices list provided from BlocksOpModeCompanion.  That single line of Java does this:
-- declare (or **instantiate**) a new **object** called myServo, of type (class) Servo
+- declare a new variable called myServo, of type (class) Servo
 - **get** the properties (methods and variables) of the named servo from hardwareMap
-- assign those properties to the new object myServo
+- assign those properties to the new variable myServo
 
 Line 20 is a **for loop**, which you can learn about [here](https://www.w3schools.com/java/java_for_loop.asp) or [here](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html).  It runs the specified servo back and forth, using the specified duration and number of cycles.  This **for loop** has the added condition ```opModeIsActive()```, to monitor and verify the OpMode has not been stopped.
 
@@ -254,7 +254,7 @@ CONs of hard-coding:
 - you need to know the exact servo name in advance
 - if the name ever changes, your myBlock cannot find the servo
 
-> <i>Note: As a programmer, you will constantly face choices like this, with pros and cons.  This is part of **User Interface** (UI) design, a key professional skill and career path.</i>
+> <i>Note: As a programmer, you will constantly face choices like this, with pros and cons.  This is part of software design, a key professional skill and career path.</i>
 
 A **different version** (gamepad-controlled, fully commented) of the above Java program is provided [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v02.java).  It illustrates using 5 of the 6 objects provided by BlocksOpModeCompanion, including **telemetry** and the **gamepads**.  This longer example, or the short version above, could be used in an OpMode like this:
 
@@ -301,13 +301,13 @@ The following example separates the **create timer** task from the **reset timer
 <p align="center">[[/images/a0440-Timer-Java.png|Timer - Java]]<p>
 
 Line 15: this single line of Java does all this:
-- declare (or **instantiate**) an **object** called myStopwatch, of type (class) ElapsedTime
-- the object is **private**, can be used only in this class SampleMyBlocks
-- the object is **static**, can be used in static methods such as myBlocks
-- call the **constructor** method ElapsedTime() to create a **new** object with the class methods and variables
-- assign those methods and variables to the object myStopwatch
+- declare a field called myStopwatch, of type (class) ElapsedTime
+- the field is **private**, can be used only in this class SampleMyBlocks
+- the field is **static**, can be used in static methods such as myBlocks
+- call the **constructor** method ElapsedTime() to **instantiate** a **new** ElapsedTime instance
+- assign that **instance** to the field myStopwatch
 
-Lines 18-19 must be entered in OBJ as a **single line**, split here for display only.
+Lines 18-19 again show two strings of text (each in quotes), joined with a **"+"** character to form a **single text string**.  This is an alternate way to meet the requirement that a comment field must be a **single line** of text, with no 'line break'.
 
 Line 22: this method has **no inputs** (empty parentheses) and **no outputs** (keyword **void**).  This is why the annotation @ExportToBlocks was missing the **parameterLabels** field.
 
@@ -412,7 +412,9 @@ MyBlocks offer great potential for creativity and robot capability.  Start by pr
 
 - Create driving actions with **multiple sensor controls**.  For example, gyro-based steering towards a distance goal (ultrasonic or vision target).  Or Run_To_Position while following a line.  A myBlock can provide Blocks users with controls previously considered too complex.
 
+<!--  removed because "using third-party libraries from Blocks and OnBotJava currently has a bunch of issues and I'm working on fixing that." -- Liz 11/18/20
 - Provide access to **third-party libraries** such as FTCLib, Road Runner, EasyOpenCV, OpenFTC and many others.
+-->
 
 - One of the above examples controls a servo specified by the Blocks user.  This could lead to a **family of separate myBlocks** to interact with 1 device, 2 devices, etc.  Or a generic single myBlock could interact with, say, up to 4 DC motors.  The Java method would process only those DC motors with a filled-in parameter name.
 
