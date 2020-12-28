@@ -20,6 +20,7 @@
    * [Timer Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#timer-example)
    * [Non-myBlock Methods](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#example-non-myblock-methods)
    * [File Access Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#example-read-write-file-access)
+   * [Telemetry Settings Example](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#example-modify-telemetry-settings)
 
 * Summary
    * [Ideas for Other myBlocks](https://github.com/WestsideRobotics/FTCmyBlocks/wiki#ideas-for-other-myblocks)
