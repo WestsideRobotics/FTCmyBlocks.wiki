@@ -404,6 +404,26 @@ The same suggestion might apply to reading sensors and encoders, if the data are
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
+# Example: Modify Telemetry Settings
+
+Telemetry messages are sent from the Robot Controller to the Driver Station up to **four time per second**, by default.   This maximum refresh rate can be changed with Android Studio or OnBot Java, but **not** with regular Blocks (version 6.1).  Now a myBlock can provide that capability too!
+
+This simple example allows a Blocks user to change the standard time interval from 250 milliseconds to any other interval.
+
+<p align="center">[[/images/a0600-Telemetry-interval.png|myBlock to change telemetry interval]]<p>
+
+A lower time interval can allow faster update of sensor or encoder data.  A higher interval can ease the RC-DS communication bandwidth load.
+
+Here's the Java code for the method only:
+
+<p align="center">[[/images/a0610-Telemetry-interval-Blocks.png|myBlock code to change telemetry interval]]<p>
+
+> <i>Note: this tutorial intends for you to **manually type** the Java code above.  If you require pre-typed text of this example, click [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/W_myBlocks.java).  The linked copy includes the usual class declaration and package/import statements.</i>
+
+Want to verify this actually works?  Another, slightly more advanced myBlock allows measuring the time between Telemetry updates; it's posted [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/W_myBlocks_Telemetry_v02.java).  That myBlock can be used in a Blocks program like [this](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/W_Telemetry_myBlocks_v02.blk); download the raw **.blk file** and click the **Upload Op Mode** button at the main Blocks menu.  Read all comments and instructions.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
+
 # Ideas for Other myBlocks
 
 MyBlocks offer great potential for creativity and robot capability.  Start by programming myBlocks for tasks that an existing group of Blocks can do.  Later, add functions that are **not available** with regular Blocks.  Here are some examples of both:
@@ -422,7 +442,9 @@ MyBlocks offer great potential for creativity and robot capability.  Start by pr
 
 - Could **telemetry.speak** have a myBlock equivalent of the Boolean ```AndroidTextToSpeech.isSpeaking()```?
 
-> <i>Do you have more ideas?  Do you have a good example to share?  Send to westsiderobotics@verizon.net.</i>
+Looking for ideas?  The top-level API Documentation for the FTC SDK is [here](https://first-tech-challenge.github.io/FtcRobotController/).  Click **RobotCore** to see many commonly used classes in the left-side menu, and you can also check other sections.
+
+> <i>Do you have suggestions or a good example to share?  Send to westsiderobotics@verizon.net.</i>
 
 Here are some tips for efficiency, from the developer Liz Looney:
 
