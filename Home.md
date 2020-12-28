@@ -79,7 +79,7 @@ The first usage of the word ```String``` indicates the method gives or **returns
 
 > <i>Programming note: the method's name and list of parameters (inside the parentheses) is together called the **method signature**.</i>
 
-The method contains only one line of instruction: **three text items are joined to form a single text string**.  The middle text item is the input parameter greetingRecipient, to be entered by the Blocks user.  The longer combined string is returned to the program that called this method.  Namely, the combined string is provided to the Block that uses your new myBlock.
+The method contains only one line of instruction, on Line 15: **three text items are joined to form a single text string**.  The middle text item is the input parameter greetingRecipient, to be entered by the Blocks user.  The longer combined string is returned to the program that called this method.  Namely, the combined string is provided to the Block that uses your new myBlock.
 
 <p align="center">[[/images/a0150-Hello-OBJ-full-arrows.png|complete myBlock class]]<p>
 
