@@ -123,7 +123,7 @@ In the **```key```** socket, type **A greeting for you**.  At the **```text```**
 
 > <i>For extra fun: try the **Telemetry.speak** Block, followed by a 1500 millisecond **```.sleep```** Block.  You can learn more about DS spoken telemetry at [this separate tutorial](https://github.com/WestsideRobotics/FTC-DS-Speech/wiki).</i>
 
-This tutorial has three more sections with myBlocks guidelines, followed by **five examples** for you to re-type in OnBotJava and test in Blocks.  Enjoy!
+This tutorial has three more sections with myBlocks guidelines, followed by **six examples** for you to re-type in OnBotJava and test in Blocks.  Enjoy!
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
