@@ -27,7 +27,7 @@ Start with a simple myBlock that creates a greeting "Hello World" (of course!).
 
 Open a Chrome browser connected via Wi-Fi to a Control Hub or RC phone.  Go to the address **http://192.168.43.1:8080** (CH) or **http://192.168.49.1:8080** (RC), and click the **OnBotJava** tab.
 
-> <i>Note: a computer can usually connect to only <u>one</u> Wi-Fi network at a time.  To follow this tutorial while programming, first allow this single web page to load completely, then connect to the Control Hub or RC phone.  If you need internet <u>and</u> FTC programming together, connect an Ethernet cable to an internet router. Some computers can do this with an added USB Wi-Fi dongle.</i>
+> <i>Note: a computer can usually connect to only <u>one</u> Wi-Fi network at a time.  To follow this tutorial while programming, first allow this single web page to load completely, then connect to the Control Hub or RC phone.  If you need internet <u>and</u> FTC programming together, connect an Ethernet cable to an internet router **or** try adding a USB Wi-Fi dongle.</i>
 
 Click the large **plus-sign icon** to open a new file; call it **SampleMyBlocks.java**.  Use the default 'teamcode' folder location.  Don't choose a Sample OpMode, and use the default setting 'Not an OpMode'.  Click OK.
 
