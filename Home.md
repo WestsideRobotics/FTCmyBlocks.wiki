@@ -388,7 +388,7 @@ Write and read actions can happen in the same OpMode or **different OpModes**, a
 
 The Java code for this example is available [here](https://github.com/WestsideRobotics/FTCmyBlocks/blob/main/Examples/SampleMyBlocks_v05.java), with **extensive comments** that explain some unfamiliar Java expressions.  The code can be copied and pasted directly into OnBotJava or Android Studio.
 
-> <i>Programming tip: Instead of memorizing every possible Java command, programmers often study and modify existing code for a similar task.  Unfamiliar commands are explored with an internet search, reference book, at the [FTC Javadoc reference](https://first-tech-challenge.github.io/FtcRobotController/), or at the official [Oracle Javadoc](https://docs.oracle.com/javase/7/docs/api/).</i>
+> <i>Programming tip: Instead of memorizing every possible Java command, programmers often study and modify existing code for a similar task.  Unfamiliar commands are explored with an internet search, reference book, at the [FTC Javadoc reference](https://javadoc.io/doc/org.firstinspires.ftc), or at the official [Oracle Javadoc](https://docs.oracle.com/javase/7/docs/api/).</i>
 
 This simple example supports only a single numeric value per filename.  Better versions would allow multiple values and data types -- a good programming challenge!
 
@@ -442,7 +442,7 @@ MyBlocks offer great potential for creativity and robot capability.  Start by pr
 
 - Could **telemetry.speak** have a myBlock equivalent of the Boolean ```AndroidTextToSpeech.isSpeaking()```?
 
-Looking for ideas?  The top-level API Documentation for the FTC SDK is [here](https://first-tech-challenge.github.io/FtcRobotController/).  Click **RobotCore** to see many commonly used classes in the left-side menu, and you can also check other sections.
+Looking for ideas?  The top-level API Documentation for the FTC SDK is [here](https://javadoc.io/doc/org.firstinspires.ftc).  Click **RobotCore** to see many commonly used classes in the left-side menu, and you can also check other sections.
 
 > <i>Do you have suggestions or a good example to share?  Send to westsiderobotics@verizon.net.</i>
 
