@@ -16,7 +16,7 @@ Also, myBlocks programming allows some team members to begin learning and using 
 Hats off to Google engineer [Liz Looney](https://github.com/lizlooney) for this major development!
 
 ### Notes on Java
-- This tutorial builds myBlocks with [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial), a programming tool running on the Control Hub or Robot Controller (RC) phone.  Any student already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same programming.
+- This tutorial builds myBlocks with [OnBotJava](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial), a programming tool running on the Control Hub or Robot Controller (RC) phone.  Students already using [Android Studio](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Android-Studio-Tutorial) can easily follow the same programming.
 - This tutorial does <u>not</u> teach [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) or OnBotJava (OBJ), beyond the bare minimum needed for basic myBlocks.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
@@ -115,7 +115,7 @@ In the **```key```** socket, type **A greeting for you**.  At the **```text```**
 
 <p align="center">[[/images/a0190-Hello-run-OpMode-circle.png|complete myBlock OpMode]]<p>
 
-<br>On a connected Driver Station or DS phone, select this OpMode called Test_myBlocks_v01, touch **INIT** and the **Start Arrow**.  Look at the Driver Station (DS) screen to see the traditional greeting for new programmers.
+<br>On a connected Driver Station device, select this OpMode called Test_myBlocks_v01, touch **INIT** and the **Start Arrow**.  Look at the Driver Station (DS) screen to see the traditional greeting for new programmers.
 
 <p align="center">[[/images/a0200-Hello-run-screenshot-circle.png|DS screenshot]]<p>
 
@@ -161,6 +161,11 @@ If the number of parameter labels does not match the actual number of Java param
 A myBlock may have up to 21 parameters... not recommended!  Keep things simple.
 
 Again, the annotation ```@ExportToBlocks``` **must** appear immediately before each myBlock method, even if not using the optional fields.
+
+Two more optional annotation labels, not illustrated here, are:
+
+- **heading**, such as "My Amazing myBlock"
+- **color**, without quotes, just a color number.  For example 155 is green, 255 is blue.  Check it out!
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTCmyBlocks/wiki#introduction-to-myblocks]]</i><p>
 
@@ -240,7 +245,7 @@ Lines 22 and 24: the object myServo uses a method ```setPosition()``` from the S
 
 Lines 23 and 25: the object linearOpMode uses a method ```sleep()``` from the class inherited from BlocksOpModeCompanion.
 
-The Blocks user must enter the exact device name from the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu on the RC phone, DS phone or Driver Station.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
+The Blocks user must enter the exact device name from the **active configuration**.  Hardware device names (motors, servos, sensors) are found in the Configure Robot menu of the RC app or paired DS app.  Or, it might be easier to retype the name from any Blocks drop-down list containing those device types.  For example, a green Servo ```set .Position``` Block will display all configured servo names -- make sure the correct configuration was made active **before** entering the Blocks session.
 
 <p align="center">[[/images/a0310-wiggle-myBlock.png|wiggle servo - myBlock]]<p>
 
@@ -370,7 +375,7 @@ Here are the Robot A and Robot B myBlocks, each with its **comment** balloon and
 
 # Example: Read-Write File Access
 
-The current version of regular FTC Blocks (FTC apps 6.1) does not provide **read/write access to an external file**, other than automatic Log or Match Log file entries.  File access is a useful capability, available so far to Java programmers only.  Now it can be done with myBlocks!
+The current version of regular FTC Blocks (FTC SDK 7.0) does not provide **read/write access to an external file**, other than automatic Log or Match Log file entries.  File access is a useful capability, available so far to Java programmers only.  Now it can be done with myBlocks!
 
 Here's an example pair of myBlocks.  One myBlock **writes** a numeric value to a specified filename, and a companion myBlock can later **read** that value from the same file.
 
@@ -432,6 +437,8 @@ MyBlocks offer great potential for creativity and robot capability.  Start by pr
 
 - Create driving actions with **multiple sensor controls**.  For example, gyro-based steering towards a distance goal (ultrasonic or vision target).  Or Run_To_Position while following a line.  A myBlock can provide Blocks users with controls previously considered too complex.
 
+- Provide access to **External Libraries**, new for FTC SDK 7.0.  More info is [here](https://github.com/WestsideRobotics/FTC-Libraries/wiki).
+
 <!--  removed because "using third-party libraries from Blocks and OnBotJava currently has a bunch of issues and I'm working on fixing that." -- Liz 11/18/20
 - Provide access to **third-party libraries** such as FTCLib, Road Runner, EasyOpenCV, OpenFTC and many others.
 -->
@@ -456,7 +463,7 @@ Here are some tips for efficiency, from the developer Liz Looney:
 
 # Summary: Benefits of myBlocks
 
-1. MyBlocks now provide access to the full range of Java in the FTC Software Development Kit (SDK).  Blocks programming can now perform tasks **previously unavailable** to Blocks-only teams.
+1. MyBlocks now provide access to the full range of Java in the FTC Software Development Kit (SDK).  Blocks programming can now perform tasks **previously unavailable** to Blocks-only teams.  This now includes [External Libraries](https://github.com/WestsideRobotics/FTC-Libraries/wiki).
 
 2. MyBlocks can neatly package previously **long or complex Functions** in FTC Blocks.
 
