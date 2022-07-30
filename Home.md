@@ -154,7 +154,7 @@ The required **annotation** ```@ExportToBlocks``` has optional fields, which may
 
 In the Hello World example, you may have noticed that the parameter label **Recipient** was not the same as the Java input parameter name **greetingRecipient**.  They don't need to be the same.  One is for the Blocks user, the other is for the Java programmer.  Just list them in the correct/same order, so their meanings correspond.
 
-If you don't label the inputs, a default label will instead show each declared type (e.g. String, boolean, int, double, etc.).  In any case each grey socket will contain a generic sample of the required type (e.g. A, false, 0), with an appropriate tooltip.  See below to customize this value.
+If you don't label the inputs, a default label will instead show each declared type (e.g. String, boolean, int, double, etc.).  In any case each grey socket will contain a **generic sample** of the required type (e.g. A, false, 0), with an appropriate tooltip.  See below to customize this value.
 
 If the number of parameter labels does not match the actual number of Java parameters, **all** custom labels will be ignored.  Instead the default labels will be displayed.
 
@@ -170,7 +170,7 @@ Just add the annotation field `parameterDefaultValues`, formatted like the `para
 
 Be sure to list the default values in the **same order** as the parameters in the <i>method signature</i> and the list of parameter labels.  Also make sure each default value is the correct **Java type**, matching its parameter.
 
-If the number of default values does not match the actual number of Java parameters, **all** default values will be ignored.  Instead the generic values will be displayed.
+If the number of default values does not match the actual number of Java parameters, **all** default values will be ignored.  Instead the generic values will be displayed (or blank for type String).
 
 ### Other Annotation Notes
 
@@ -178,6 +178,12 @@ Two more optional annotation fields, not illustrated here, are:
 
 - **heading**, such as "My Amazing myBlock"
 - **color**, without quotes, just a color number.  For example 155 is green, 255 is blue.  Check it out!
+
+Here's a sample myBlock using all these features:
+
+<p align="center">[[/images/a0270-parameter-defaults.png|fully loaded]]<p>
+
+Notice that a default text value could be a suggested real parameter, or an **instruction** to the user (as shown here).  Either can be edited by the user.
 
 Again, the annotation ```@ExportToBlocks``` **must** appear immediately before each myBlock method, even if not using the optional fields.
 
