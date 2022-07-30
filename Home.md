@@ -174,7 +174,7 @@ If the number of default values does not match the actual number of Java paramet
 
 ### Other Annotation Notes
 
-Two more optional annotation fields, not illustrated here, are:
+Two more optional annotation fields are:
 
 - **heading**, such as "My Amazing myBlock"
 - **color**, without quotes, just a color number.  For example 155 is green, 255 is blue.  Check it out!
